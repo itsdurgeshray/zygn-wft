@@ -1,0 +1,1789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>zygn · Run your interior studio from one place</title>
+<meta name="description" content="zygn runs your interior design studio: leads, designs, BOQs, procurement, site and invoices in one place. Try the free tools without signing up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<style>
+/* ---------- app mock (shared) ---------- */
+.app{width:1180px;height:740px;display:flex;background:#FBFAF8;border-radius:18px;overflow:hidden;color:var(--ink);font-size:13px;line-height:1.4;letter-spacing:-.005em;box-shadow:0 0 0 1px rgba(20,18,16,.08),0 50px 120px -30px rgba(0,0,0,.55),0 20px 50px -20px rgba(0,0,0,.35);text-align:left}
+.ui-side{width:212px;flex:none;background:#F3F1ED;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:14px}
+.ui-brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:18px;letter-spacing:-.04em;padding:2px 8px}
+.ui-brand svg{width:20px;height:20px}
+.ui-ws{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.ui-ws b{display:block;font-weight:550;font-size:12.5px}
+.ui-ws small{display:block;color:var(--mute);font-size:11px}
+.ui-ws .av{width:28px;height:28px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px}
+.ui-ws .ico{margin-left:auto;width:14px;height:14px;color:var(--mute)}
+.ui-nav{display:flex;flex-direction:column;gap:1px}
+.ui-nav a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;color:var(--ink-2);font-size:13px}
+.ui-nav a .ico{width:16px;height:16px;color:var(--mute)}
+.ui-nav a.on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04);font-weight:500}
+.ui-nav a.on .ico{color:var(--ink)}
+.ui-nav .n{margin-left:auto;font-size:10.5px;color:var(--mute)}
+.ui-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:0 8px;margin-top:4px}
+.ui-ask{margin-top:auto;padding:12px;border-radius:12px;background:var(--night);color:#fff}
+.ui-ask p{margin:6px 0 10px;font-size:12px;color:rgba(255,255,255,.7);line-height:1.4}
+.ui-ask b{display:flex;align-items:center;gap:6px;font-weight:500;font-size:12.5px}
+.ui-ask b .ico{width:14px;height:14px;color:var(--saffron)}
+.ui-ask span{display:block;font-size:11.5px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.6)}
+.ui-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.ui-top{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line);background:#fff}
+.ui-search{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:9px;background:var(--stone);color:var(--mute);font-size:12.5px;width:340px}
+.ui-search .ico{width:15px;height:15px}
+.ui-search kbd{margin-left:auto;font-size:10px;padding:2px 5px;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.ui-top .sp{flex:1}
+.ui-iconbtn{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--ink-2);box-shadow:0 0 0 1px var(--line)}
+.ui-iconbtn .ico{width:16px;height:16px}
+.avs{display:flex}
+.avs i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-8px;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:600;color:#fff}
+.avs i:first-child{margin-left:0}
+.ui-new{height:34px;padding:0 12px;border-radius:9px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500}
+.ui-new .ico{width:14px;height:14px}
+.ui-body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 300px;gap:18px;padding:20px}
+.ui-greet{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.ui-greet h4{margin:0;font-size:22px;font-weight:500;letter-spacing:-.035em}
+.ui-greet p{margin:3px 0 0;color:var(--mute);font-size:12.5px}
+.ui-greet .seg{display:flex;padding:3px;border-radius:9px;background:var(--stone);font-size:12px}
+.ui-greet .seg span{padding:4px 10px;border-radius:7px;color:var(--mute)}
+.ui-greet .seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px var(--line)}
+.kpi small{display:block;color:var(--mute);font-size:11.5px}
+.kpi b{display:block;font-size:21px;font-weight:550;letter-spacing:-.035em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:11px;color:var(--teal);font-weight:500}
+.kpi .spark{height:24px;width:100%;margin-top:6px}
+.kpi .bar{height:6px;border-radius:9px;background:var(--stone-2);margin-top:12px;overflow:hidden;display:flex}
+.kpi .bar i{display:block;height:100%}
+.kpi .meta{font-size:11px;color:var(--mute);margin-top:7px}
+.ui-rowhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ui-rowhead h5{margin:0;font-size:13.5px;font-weight:550}
+.ui-rowhead .tabs{display:flex;gap:12px;font-size:12px;color:var(--mute)}
+.ui-rowhead .tabs .on{color:var(--ink);font-weight:500}
+.projs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.proj{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.proj .ph{height:118px;background:var(--stone-2) center/cover no-repeat;position:relative}
+.proj .ph .st{position:absolute;left:8px;top:8px}
+.proj .bd{padding:10px 12px 12px}
+.proj b{font-weight:550;font-size:13px;display:block}
+.proj small{color:var(--mute);font-size:11.5px}
+.proj .prog{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.proj .prog .track{flex:1;height:4px;border-radius:9px;background:var(--stone-2);overflow:hidden}
+.proj .prog .track i{display:block;height:100%;border-radius:9px}
+.proj .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px}
+.proj .ft b{font-size:12.5px;display:inline;font-variant-numeric:tabular-nums}
+.st{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:500;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.st::before{content:"";width:6px;height:6px;border-radius:2px;transform:rotate(-22deg);background:var(--c,var(--teal))}
+.panel{background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:14px}
+.panel+.panel{margin-top:12px}
+.panel h5{margin:0 0 10px;font-size:13px;font-weight:550;display:flex;justify-content:space-between;align-items:center}
+.panel h5 span{font-size:10px;letter-spacing:.06em;color:var(--mute);font-weight:400}
+.appr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.appr:first-of-type{border-top:0;padding-top:2px}
+.appr .sw{width:38px;height:38px;border-radius:9px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.06) inset}
+.appr .tx{flex:1;min-width:0}
+.appr .tx b{display:block;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appr .tx small{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appr .go{font-size:11px;font-weight:500;padding:4px 9px;border-radius:7px;box-shadow:0 0 0 1px var(--line)}
+.tl{position:relative;padding-left:18px}
+.tl::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;border-left:1px dashed var(--line-2)}
+.tl-i{position:relative;padding-bottom:12px}
+.tl-i:last-child{padding-bottom:0}
+.tl-i::before{content:"";position:absolute;left:-18px;top:4px;width:9px;height:9px;border-radius:3px;transform:rotate(-22deg);background:var(--c,var(--teal))}
+.tl-i time{font-size:10.5px;color:var(--mute)}
+.tl-i p{margin:2px 0 0;font-size:12px;line-height:1.4}
+.tl-i p b{font-weight:550}
+.thumbs{display:flex;gap:4px;margin-top:6px}
+.thumbs i{width:46px;height:34px;border-radius:6px;background:var(--stone-2) center/cover}
+.tag{display:inline-block;font-size:10px;font-weight:500;padding:2px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+
+.wk{background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:10px 12px;font-size:11px}
+.wk-h,.wk-r{display:grid;grid-template-columns:70px repeat(6,1fr);gap:4px;align-items:center}
+.wk-h{color:var(--mute);font-size:10px;letter-spacing:.04em;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.wk-h .today{color:var(--ink);font-weight:500}
+.wk-r{height:26px}
+.wk-r>span{color:var(--ink-2);font-weight:500;grid-column:1}
+.wk-r i{font-style:normal;grid-row:1;height:20px;border-radius:6px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;font-size:10.5px;font-weight:500;color:color-mix(in srgb,var(--c) 75%,#000);background:color-mix(in srgb,var(--c) 16%,#fff);box-shadow:inset 2px 0 0 var(--c)}
+/* materials (real finishes, drawn in CSS) */
+.m-oak{background:repeating-linear-gradient(96deg,rgba(120,72,30,.0) 0 5px,rgba(120,72,30,.14) 5px 6px,rgba(120,72,30,0) 6px 13px),linear-gradient(100deg,#C99B6A,#B98754 40%,#CFA373 70%,#B27E4C)}
+.m-terrazzo{background:radial-gradient(circle at 20% 30%,#9a9187 0 2px,transparent 2.6px),radial-gradient(circle at 70% 20%,#D34A22 0 1.6px,transparent 2.2px),radial-gradient(circle at 60% 70%,#5d5852 0 2.4px,transparent 3px),radial-gradient(circle at 30% 80%,#c9b59a 0 1.8px,transparent 2.4px),radial-gradient(circle at 85% 60%,#3D7F72 0 1.4px,transparent 2px),#E4E0D9;background-size:22px 22px,26px 26px,30px 30px,18px 18px,24px 24px,auto}
+.m-velvet{background:radial-gradient(120% 90% at 30% 20%,#5b9c8f,#2f6a5f 55%,#1f4c44)}
+.m-brass{background:linear-gradient(120deg,#8a6a2b,#d9b25e 35%,#f3dc9a 50%,#c39a45 65%,#7d5d22)}
+.m-travertine{background:repeating-linear-gradient(178deg,rgba(150,120,85,.0) 0 7px,rgba(150,120,85,.16) 7px 8px,rgba(150,120,85,0) 8px 15px),linear-gradient(180deg,#E7DACA,#D9C7B0)}
+.m-terracotta{background:radial-gradient(100% 100% at 30% 20%,#E0673F,#C24A23 60%,#9c3415)}
+.m-linen{background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px),#E9E3D8}
+
+input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--saffron) var(--p),rgba(255,255,255,.14) var(--p))}
+input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:9px;background:var(--saffron)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:6px;background:#fff;transform:rotate(-22deg);box-shadow:0 0 0 4px rgba(255,176,0,.25),0 4px 10px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:6px;background:#fff;transform:rotate(-22deg);box-shadow:0 0 0 4px rgba(255,176,0,.25)}
+.light-range input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--ink) var(--p),var(--stone-2) var(--p))}
+.light-range input[type=range]::-moz-range-track{background:var(--stone-2)}
+.light-range input[type=range]::-moz-range-progress{background:var(--ink)}
+.light-range input[type=range]::-webkit-slider-thumb{background:#fff;box-shadow:0 0 0 1px var(--line-2),0 3px 8px rgba(0,0,0,.18)}
+/* ---------- free tools ---------- */
+.stone{background:var(--stone)}
+.boq{display:grid;grid-template-columns:400px 1fr;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 80px -40px rgba(40,25,10,.25);overflow:hidden}
+.boq-ctrl{padding:36px;display:flex;flex-direction:column;gap:26px;border-right:1px solid var(--line)}
+.boq-ctrl .top{display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--teal) 10%,#fff)}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.nosign{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.boq-ctrl p{margin:-14px 0 0;color:var(--ink-2);font-size:15.5px}
+.fld input[type=range]{width:100%}
+.fld>span{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:10px}
+.fld>span output{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.segm{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:12px;background:var(--stone);gap:2px}
+.segm button{height:38px;border-radius:9px;font-size:clamp(12.5px,3.4vw,14px);white-space:nowrap;color:var(--ink-2);transition:background .2s,box-shadow .2s,color .2s}
+.segm button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.finishes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.finishes button{border-radius:12px;padding:8px;text-align:left;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s}
+.finishes button i{display:block;height:44px;border-radius:7px;margin-bottom:8px}
+.finishes button b{display:block;font-size:13.5px;font-weight:500}
+.finishes button small{display:block;font-size:11.5px;color:var(--mute)}
+.finishes button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.boq-ctrl .act{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.boq-ctrl .act small{font-size:12.5px;color:var(--mute);text-align:center}
+.boq-doc{background:var(--stone);padding:36px;position:relative;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
+.sheet{background:#fff;border-radius:6px;box-shadow:0 1px 0 var(--line),0 24px 50px -24px rgba(40,25,10,.3);padding:28px 30px 24px;font-size:13.5px;max-width:640px;margin:0 auto}
+.sheet-h{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
+.sheet-h .brand{font-size:17px;gap:6px}.sheet-h .brand svg{width:18px;height:18px}
+.sheet-h .ref{text-align:right;font-size:10.5px;letter-spacing:.06em;color:var(--mute);line-height:1.6;text-transform:uppercase}
+.sheet-h .ref b{color:var(--ink);font-weight:500;font-size:12px}
+.sheet-meta{display:flex;gap:28px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.sheet-meta small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sheet th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:400;text-align:left;padding:12px 0 8px}
+.sheet td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.sheet td small{display:block;color:var(--mute);font-size:11.5px}
+.sheet .r{text-align:right}
+.sheet .q{color:var(--ink-2);white-space:nowrap;padding-right:14px}
+.sheet tbody tr{animation:rowIn .45s var(--ease) both}
+@keyframes rowIn{from{opacity:.0;transform:translateY(4px)}}
+.sheet tfoot td{border-top:1px solid var(--line);padding:8px 0}
+.sheet tfoot tr.gt td{border-top:1.5px solid var(--ink);padding-top:12px;font-size:19px;font-weight:550;letter-spacing:-.03em}
+.sheet .sheet-foot{margin-top:14px;font-size:11px;color:var(--mute);display:flex;justify-content:space-between;gap:12px}
+
+.scr{width:820px;height:540px;background:#FBFAF8;border-radius:14px;box-shadow:0 0 0 1px rgba(20,18,16,.08),0 40px 80px -30px rgba(40,25,10,.35);overflow:hidden;font-size:13px;line-height:1.4;display:flex;flex-direction:column}
+.scr-top{height:50px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--line);background:#fff}
+.scr-top h6{margin:0;font-size:14px;font-weight:550;letter-spacing:-.02em}
+.scr-top .crumb{color:var(--mute);font-size:12.5px}
+.scr-top .sp{flex:1}
+.scr-body{flex:1;min-height:0;padding:16px 18px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:500;box-shadow:0 0 0 1px var(--line);background:#fff;white-space:nowrap}
+.pill.dk{background:var(--ink);color:#fff;box-shadow:none}
+.pill .ico{width:12px;height:12px}
+/* kanban */
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:100%}
+.kcol{background:var(--stone);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.kcol h6{margin:0 0 2px;font-size:12px;font-weight:550;display:flex;justify-content:space-between;color:var(--ink-2)}
+.kcol h6 span{color:var(--mute);font-weight:400}
+.kc{background:#fff;border-radius:10px;padding:10px;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.03)}
+.kc b{display:block;font-size:12.5px;font-weight:550}
+.kc small{display:block;color:var(--mute);font-size:11px;margin-top:1px}
+.kc .row{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+.src{font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:5px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+.kc .amt{font-size:12px;font-weight:550;font-variant-numeric:tabular-nums}
+.kc.hl{box-shadow:0 0 0 1.5px var(--teal),0 10px 20px -12px rgba(61,127,114,.6)}
+/* design approval */
+.dz{display:grid;grid-template-columns:1fr 250px;gap:14px;height:100%}
+.render{position:relative;border-radius:12px;overflow:hidden;background:center/cover}
+.render .vers{position:absolute;left:10px;top:10px;display:flex;gap:4px;padding:3px;border-radius:9px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px)}
+.render .vers span{font-size:11px;padding:3px 8px;border-radius:6px;color:var(--mute);font-weight:500}
+.render .vers span.on{background:var(--ink);color:#fff}
+.pin{position:absolute;width:24px;height:24px;border-radius:50% 50% 50% 4px;background:var(--terracotta);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.8),0 6px 14px rgba(0,0,0,.3)}
+.render .approved{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.94);font-size:12px;font-weight:500}
+.render .approved i{width:18px;height:18px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+.render .approved i svg{width:11px;height:11px;stroke:#fff;stroke-width:3}
+.thread{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.cmt{background:#fff;border-radius:10px;padding:10px;box-shadow:0 0 0 1px var(--line)}
+.cmt .h{display:flex;align-items:center;gap:7px;font-size:11.5px}
+.cmt .h b{font-weight:550}
+.cmt .h time{color:var(--mute);margin-left:auto;font-size:10.5px}
+.cmt .h i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9.5px;color:#fff;font-weight:600}
+.cmt p{margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--ink-2)}
+.cmt .n{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50% 50% 50% 3px;background:var(--terracotta);color:#fff;font-size:9px;font-weight:600;margin-right:4px;vertical-align:1px}
+.mats{display:flex;gap:6px;margin-top:8px}
+.mats span{display:flex;align-items:center;gap:5px;font-size:10.5px;padding:3px 7px 3px 3px;border-radius:6px;background:var(--stone)}
+.mats span i{width:16px;height:16px;border-radius:4px}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.tbl th{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:400;text-align:left;padding:9px 12px;background:var(--stone);border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right}
+.tbl .grp td{background:#FCFBF9;font-weight:550;font-size:11.5px;color:var(--ink-2)}
+.tbl small{color:var(--mute);font-size:10.5px;display:block}
+.tbl .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-3px;margin-right:6px}
+.boqfoot{display:flex;justify-content:flex-end;gap:28px;margin-top:12px;font-size:12px;color:var(--mute);align-items:baseline;font-variant-numeric:tabular-nums}
+.boqfoot b{color:var(--ink);font-size:20px;font-weight:550;letter-spacing:-.03em;margin-left:6px}
+.status{font-size:11px;font-weight:500;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 85%,#000)}
+.alert{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--saffron) 16%,#fff);box-shadow:0 0 0 1px color-mix(in srgb,var(--saffron) 40%,#fff);font-size:12px}
+.alert .ico{color:#a06a00}
+.alert b{font-weight:550}
+.alert .pill{margin-left:auto}
+/* site */
+.site{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;height:100%}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:92px;gap:6px}
+.photos i{border-radius:8px;background:var(--stone-2) center/cover}
+.photos i:first-child{grid-column:span 2;grid-row:span 2}
+.issue{display:flex;gap:10px;align-items:flex-start;padding:10px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line);margin-bottom:8px}
+.issue .dot{width:8px;height:8px;border-radius:2px;transform:rotate(-22deg);background:var(--c);margin-top:5px;flex:none}
+.issue b{display:block;font-size:12.5px;font-weight:550}
+.issue small{display:block;font-size:11px;color:var(--mute)}
+.issue .status{margin-left:auto;flex:none}
+.prog2{margin-top:8px}
+.prog2 div{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px}
+.prog2 .track{height:6px;border-radius:9px;background:var(--stone-2);overflow:hidden;margin-bottom:10px}
+.prog2 .track i{display:block;height:100%;border-radius:9px;background:var(--c)}
+/* invoice */
+.inv{display:grid;grid-template-columns:1fr 290px;gap:14px;height:100%}
+.miles{display:flex;flex-direction:column;gap:8px}
+.mile{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:12px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.mile .pc{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:500;background:var(--stone)}
+.mile.done .pc{background:var(--teal);color:#fff}
+.mile.due .pc{background:var(--saffron);color:#3a2700}
+.mile b{display:block;font-size:12.5px;font-weight:550}
+.mile small{display:block;font-size:11px;color:var(--mute)}
+.mile .amt{font-weight:550;font-variant-numeric:tabular-nums;text-align:right}
+.mile .amt small{text-align:right}
+.wa{background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:12px;display:flex;flex-direction:column;gap:8px}
+.wa .h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:550;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.wa .h i{width:24px;height:24px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#fff}
+.wa .h i .ico{width:13px;height:13px}
+.wa .m{align-self:flex-end;max-width:92%;background:color-mix(in srgb,var(--teal) 12%,#fff);border-radius:10px 10px 3px 10px;padding:8px 10px;font-size:11.5px;line-height:1.45}
+.wa .m.in{align-self:flex-start;background:var(--stone);border-radius:10px 10px 10px 3px}
+.wa .m .paybtn{display:block;margin-top:6px;text-align:center;padding:6px;border-radius:7px;background:#fff;font-weight:550;color:var(--teal);box-shadow:0 0 0 1px var(--line)}
+.wa time{display:block;font-size:9.5px;color:var(--mute);text-align:right;margin-top:3px}
+
+/* ---------- tool cards: photo + real UI ---------- */
+.tool .art{height:270px;background:var(--stone-2);position:relative;overflow:hidden;isolation:isolate}
+.tool .tbg{position:absolute;inset:-18px;background:center/cover no-repeat;filter:blur(5px) saturate(.9);transform:scale(1.04);transition:transform .6s var(--ease)}
+.tool:hover .tbg{transform:scale(1.08)}
+.tool .art::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,14,10,0) 0%,rgba(18,14,10,.28) 100%)}
+.tool .free{position:absolute;left:16px;top:16px;z-index:3;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:11.5px;font-weight:600;line-height:1;white-space:nowrap;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
+.fx{position:absolute;left:22px;right:22px;top:62px;bottom:-24px;z-index:2;background:#fff;border-radius:14px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 24px 50px -18px rgba(10,8,6,.55);padding:14px 16px;font-size:12px;line-height:1.35;transition:transform .5s var(--ease)}
+.tool:hover .fx{transform:translateY(-6px)}
+.fx-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.fx-h b{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px}
+.fx-h b svg{width:14px;height:14px}
+.fx-h span{color:var(--mute);font-size:11.5px}
+.fx-r{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.fx-r b{color:var(--ink);font-weight:600}
+.fx-r.tot{border-bottom:0;font-size:13px;color:var(--ink);font-weight:600;padding-top:8px}
+.fx-btn{margin-top:8px;height:32px;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;display:grid;place-items:center;font-size:12px}
+.fx .cut{width:100%;height:auto;display:block;margin-top:4px}
+.fx .meta{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--mute)}
+.fx .meta b{color:var(--teal);font-weight:600}
+.fx .wk{box-shadow:none;padding:0}
+.fx .wk-h,.fx .wk-r{grid-template-columns:62px repeat(6,1fr)}
+.fx-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0 8px}
+.fx-thumbs i{height:44px;border-radius:7px;background:center/cover}
+.fx-ck{display:flex;align-items:center;gap:8px;padding:5px 0;color:var(--ink-2)}
+.fx-ck i{width:15px;height:15px;border-radius:5px;background:var(--teal);display:grid;place-items:center;flex:none}
+.fx-ck i svg{width:10px;height:10px;stroke:#fff;stroke-width:3;fill:none}
+.fx-ck i.o{background:none;box-shadow:0 0 0 1.5px var(--line-2) inset}
+
+/* zygn × cinematic product presentation.
+   One typeface (Geist) carries everything; a serif appears only for statements.
+   White canvas, black type, grey second lines. zygn red is the only action colour;
+   the four logo tiles colour modules, icons and status. */
+:root{
+  --bg:#FFFFFF; --soft:#F6F5F3; --warm:#F4EEE6; --ink:#0F0F0F; --ink-2:#2B2B2B; --body:#5A5A5A; --grey:#8C8C8C; --line:#EBEAE7; --line-2:#DEDCD8;
+  --night:#161616; --night-2:#202020;
+  --red:#D90000; --red-deep:#B50000;
+  --terracotta:#D34A22; --saffron:#FFB000; --brick:#992700; --teal:#3D7F72; --teal-deep:#2E5F56; --ochre:#C78A00; --clay:#8C7B6B;
+  --stone:#F3F2EF; --stone-2:#E9E7E2; --mute:#7D786F;
+  --font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --display:var(--font); --mono:var(--font);
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;letter-spacing:-.005em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit}
+:focus-visible{outline:2px solid var(--terracotta);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (min-width:900px){.wrap{padding-left:48px;padding-right:48px}}
+.tile{width:8px;height:8px;background:var(--terracotta);transform:rotate(-22deg);display:inline-block;flex:none;border-radius:1px}
+.tile.t{background:var(--teal)}.tile.s{background:var(--saffron)}.tile.b{background:var(--brick)}
+
+/* type */
+.h1{font-size:clamp(42px,5.4vw,72px);line-height:1;letter-spacing:-.035em;font-weight:560;margin:0;text-wrap:balance}
+.h2{font-size:clamp(34px,3.6vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:560;margin:0;text-wrap:balance}
+.h2 .g,.h1 .g{color:var(--grey)}
+.h3{font-size:22px;line-height:1.2;letter-spacing:-.02em;font-weight:560;margin:0}
+.sub{font-size:17px;line-height:1.5;color:var(--body);margin:0;max-width:38em;text-wrap:pretty}
+.label{display:inline-block;font-size:15px;font-weight:500;color:var(--ink);margin-bottom:28px}
+.center{text-align:center}
+.center .sub{margin-inline:auto}
+.sec{padding-block:clamp(96px,11vw,160px)}
+.head{display:flex;flex-direction:column;gap:18px;margin-bottom:clamp(40px,5vw,64px)}
+.head.center{align-items:center}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;font-size:14.5px;font-weight:500;white-space:nowrap;transition:background .25s,box-shadow .25s,transform .25s var(--ease)}
+.btn .ico{width:15px;height:15px;transition:transform .3s var(--ease)}
+.btn:hover .ico{transform:translateX(2px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-deep)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#333}
+.btn-out{background:#fff;box-shadow:0 0 0 1px var(--line-2) inset;color:var(--ink)}
+.btn-out:hover{background:var(--soft)}
+.btn-soft{background:#EFEEEB;color:var(--ink)}
+.btn-soft:hover{background:#E6E4E0}
+.btn-sm{height:36px;padding:0 15px;font-size:14px}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:15px}
+.link .ico{width:15px;height:15px;transition:transform .3s var(--ease)}
+.link:hover .ico{transform:translateX(3px)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);padding-top:env(safe-area-inset-top,0px);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 1px 0 var(--line)}
+.nav-in{height:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:22px;letter-spacing:-.045em}
+.brand svg{width:24px;height:24px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{font-size:14.5px;padding:8px 13px;border-radius:999px;color:var(--ink-2);transition:background .2s}
+.nav-links a:hover{background:var(--soft)}
+.nav-cta{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.nav-cta .txt{font-size:14.5px;padding:8px 12px;font-weight:500}
+@media (max-width:1000px){.nav-in{grid-template-columns:1fr auto}.nav-links{display:none}}
+@media (max-width:560px){.nav-cta .txt,.nav-cta .btn-out{display:none}}
+
+/* ===== nav over the dark hero ===== */
+.nav{transition:background .35s,color .35s,box-shadow .3s,backdrop-filter .35s}
+.nav.over{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:#fff}
+.nav.over .nav-links a{color:rgba(255,255,255,.86)}
+.nav.over .nav-links a:hover{background:rgba(255,255,255,.1)}
+.nav.over .btn-out{background:rgba(255,255,255,.1);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.3) inset}
+
+/* ===== scroll sequence: hero -> zoom into the app -> zoom out of an iMac -> live BOQ =====
+   One sticky stage. The rig (iMac + phone) is one fixed-size drawing moved by a single
+   transform, so the "app" in the hero and the iMac screen are literally the same element. */
+.seq{position:relative;height:200vh;background:#fff}
+.seq-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow-x:clip}
+.hero-block{position:absolute;inset:0;z-index:1;background:#14110E;color:#fff;overflow:hidden}
+.hb-photo{position:absolute;inset:0;transform-origin:50% 42%}
+.hb-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 66%}
+.hb-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,14,.5) 0%,rgba(22,18,14,.36) 40%,rgba(22,18,14,.2) 66%,rgba(22,18,14,.42) 100%),radial-gradient(55% 45% at 50% 34%,rgba(22,18,14,.28),transparent 75%)}
+.hb-dim{position:absolute;inset:0;background:#0E0C0A;opacity:0}
+.hero-copy{position:relative;z-index:2;text-align:center;padding-top:calc(clamp(104px,14vh,150px) + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 14px 0 11px;border-radius:999px;font-size:13px;font-weight:500;background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.chip svg{width:16px;height:16px}
+.hero-copy h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.045em;font-weight:560;margin:24px 0 0;text-wrap:balance}
+.hero-copy h1 .soft{color:rgba(255,255,255,.56)}
+.hero-sub{font-size:clamp(16.5px,1.35vw,19px);line-height:1.5;color:rgba(255,255,255,.84);max-width:40em;margin:20px auto 0;text-wrap:balance}
+.hero-actions{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap;justify-content:center;width:100%}
+.hsignup{display:flex;align-items:center;gap:4px;height:54px;padding:4px 4px 4px 22px;border-radius:999px;flex:0 1 430px;min-width:0;background:rgba(24,19,15,.36);box-shadow:0 0 0 1px rgba(255,255,255,.26) inset;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+.hsignup input{flex:1;min-width:0;background:none;border:0;color:#fff;font-size:15.5px;outline:none}
+.hsignup input::placeholder{color:rgba(255,255,255,.7)}
+.hsignup .btn{height:46px}
+.btn-glass{background:rgba(255,255,255,.12);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28) inset;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn-glass:hover{background:rgba(255,255,255,.22)}
+.hero-actions>.btn-glass{height:54px;padding:0 22px}
+.hnote{margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.76);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hnote span{display:inline-flex;align-items:center;gap:6px}
+.hnote .ico{width:14px;height:14px}
+.hnote a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
+.seq-light{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
+
+/* headings that appear once the iMac is revealed */
+.op-head{position:absolute;left:0;right:0;top:calc(84px + env(safe-area-inset-top,0px));z-index:4;pointer-events:none}
+.heads{display:grid}
+.heads>div{grid-area:1/1;opacity:0}
+.op-head .label{margin-bottom:12px;display:inline-flex;align-items:center;gap:10px}
+.op-head .h2{font-size:clamp(28px,2.7vw,40px)}
+@media (max-height:800px){.seq:not(.static) .op-head .h2 .g,.seq:not(.static) .op-head .h2 br{display:none}.seq:not(.static) .op-head .label{margin-bottom:6px}}
+
+/* the rig */
+.rig-box{position:absolute;inset:0;z-index:3;pointer-events:none}
+.rig{position:absolute;left:0;top:0;width:1402px;height:956px;transform-origin:0 0}
+.imac{position:absolute;left:0;top:0;width:1152px;height:796px}
+.imac-body{position:absolute;inset:0;border-radius:22px 22px 18px 18px;background:#121212;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 70px 120px -60px rgba(40,25,10,.6)}
+.imac-chin{position:absolute;left:0;right:0;bottom:0;height:60px;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#ECEAE6,#D9D6D0);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 4px rgba(0,0,0,.06)}
+.imac-cam{position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2c2c2c;box-shadow:inset 0 0 0 1.5px #1a1a1a}
+.stand{position:absolute;left:446px;top:796px;width:260px;height:146px;background:linear-gradient(180deg,#BDBAB4 0,#E1DFDA 18%,#D4D1CB 100%);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.stand-foot{position:absolute;left:426px;top:940px;width:300px;height:10px;border-radius:5px;background:linear-gradient(180deg,#DCD9D4,#C4C1BB);box-shadow:0 14px 24px -10px rgba(40,25,10,.45)}
+.rig:not(.framed) .imac-body,.rig:not(.framed) .stand,.rig:not(.framed) .stand-foot{opacity:0}
+.screen{position:absolute;left:16px;top:16px;width:1120px;height:720px;overflow:hidden;background:#FBFAF8;border-radius:5px;pointer-events:none;isolation:isolate}
+.rig:not(.framed) .screen{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 50px 120px -30px rgba(0,0,0,.6),0 20px 50px -20px rgba(0,0,0,.4)}
+.layer{position:absolute;left:0;top:0;width:1120px;height:720px}
+.l-dash{z-index:3;background:#FBFAF8;transform-origin:50% 40%}
+.l-os{transform-origin:50% 40%}
+.l-dash .app{transform:scale(.94915);transform-origin:0 0;border-radius:0;box-shadow:none}
+.l-os{z-index:1;background:#ddd center 62%/cover no-repeat}
+.l-os::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.06) 45%,rgba(0,0,0,.08))}
+.l-boq{z-index:2;transform-origin:0 0;opacity:0;overflow:hidden}
+.screen.playable .l-boq{pointer-events:auto}
+
+/* OS home, sized for the 1120 × 720 screen */
+.l-os .os-top{left:20px;right:20px;top:18px}
+.l-os .os-hello{top:96px}
+.l-os .os-hello b,.l-os .os-hello span{font-size:31px}
+.l-os .os-ask{width:520px;height:82px;margin-top:20px;font-size:14px;padding:13px 16px}
+.l-os .os-chips span{font-size:12.5px;padding:6px 12px}
+.osg{position:absolute;top:424px;z-index:2;border-radius:16px;background:rgba(255,255,255,.66);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 20px 40px -20px rgba(0,0,0,.35);padding:16px;font-size:13px;width:316px;min-height:214px}
+.osg h6{margin:0 0 10px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:4px}
+.osg.p1{left:56px}.osg.p2{left:402px}.osg.p3{left:748px}
+.osg .r{display:flex;gap:10px;align-items:center;padding:7px 0}
+.osg .r i{width:34px;height:34px;border-radius:9px;background:center/cover;flex:none}
+.osg .r b{display:block;font-weight:560}
+.osg .r small{display:block;font-size:11.5px;color:var(--mute)}
+.osg .q{padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06);color:var(--ink-2)}
+.osg .q:last-child{border-bottom:0}
+.osg .icons{gap:14px 8px;padding-top:6px}
+.osg .ai{font-size:11px}
+.osg .appi{width:52px;height:52px;border-radius:14px;transition:transform .15s}
+.osg .appi .ico{width:24px;height:24px}
+.boq-app.press .appi{transform:scale(.88)}
+.boq-app .appi::after{content:"";position:absolute;inset:-6px;border-radius:18px;box-shadow:0 0 0 2px rgba(255,255,255,.9);opacity:0;transition:opacity .2s}
+.boq-app.hot .appi::after{opacity:1}
+.cur{position:absolute;left:0;top:0;z-index:5;width:28px;height:28px;opacity:0;pointer-events:none}
+.cur svg{width:28px;height:28px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transition:transform .12s}
+.cur.press svg{transform:scale(.84)}
+
+/* the BOQ estimator as a desktop window */
+.win{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.win-top{height:46px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line);background:#FBFAF8;font-size:13px}
+.lights{display:flex;gap:7px;margin-right:6px}
+.lights i{width:12px;height:12px;border-radius:50%;background:#FF5F57}
+.lights i+i{background:#FEBC2E}.lights i+i+i{background:#28C840}
+.win-top .brand{font-size:17px;gap:6px}.win-top .brand svg{width:18px;height:18px}
+.win-top .crumb{color:var(--mute)}
+.win-top .sp{flex:1}
+.win-body{flex:1;min-height:0;display:grid;grid-template-columns:350px 1fr}
+.win .boq-ctrl{padding:26px 28px 24px;gap:18px}
+.win .boq-ctrl p{margin:-10px 0 0;font-size:14.5px;line-height:1.5}
+.win .boq-ctrl .act small{font-size:12px}
+.win .boq-doc{padding:18px 30px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.win .sheet{padding:20px 26px 16px;max-width:600px;font-size:13.5px}
+.win .sheet-meta{padding:10px 0}
+.win .sheet th{padding:8px 0 5px}
+.win .sheet-h{padding-bottom:12px}
+.win .sheet td{padding:6px 0}
+.win .sheet tfoot td{padding:6px 0}
+.win .sheet tfoot tr.gt td{font-size:18px;padding-top:10px}
+.win .sheet .sheet-foot{margin-top:10px}
+
+/* phone beside the iMac */
+.rig .mphone{left:1112px;top:347px;right:auto;opacity:0;pointer-events:none}
+
+/* ===== static mode: phones, tablets, short screens, reduced motion ===== */
+.seq.static{height:auto;margin-bottom:0!important}
+.seq.static .seq-sticky{position:relative;height:auto;overflow:visible}
+.seq.static .hero-block{position:relative;inset:auto;padding-bottom:84px}
+.seq.static .seq-light{display:none}
+.seq.static .op-head{position:relative;top:auto;padding-top:clamp(72px,9vw,112px);pointer-events:auto}
+.seq.static .heads>div{opacity:1}
+.seq.static .head-b{display:none}
+.seq.static:not(.narrow) .head-a{display:none}
+.seq.static:not(.narrow) .head-b{display:block}
+.seq.static .rig-box{position:relative;inset:auto;margin:40px auto 0;width:calc(100% - 48px);max-width:1300px;pointer-events:auto}
+.seq.static .rig .mphone{opacity:1}
+@media (min-width:900px){#tools .toolframe{display:none}#tools .tools{margin-top:0}}
+@media (max-width:1080px){.boq{grid-template-columns:1fr}.boq-ctrl{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.boq-ctrl,.boq-doc{padding:20px}.boq-doc{padding:14px}.sheet{padding:18px 14px}.sheet-meta{gap:16px;flex-wrap:wrap}.sheet .q{padding-right:8px}.boq{border-radius:20px}}
+
+/* logos */
+.logos{padding-block:64px 0}
+.logos-row{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;color:#A3A09A}
+.logos-row .wm{font-size:19px;white-space:nowrap}
+.logos-row .cap{font-size:13.5px;color:var(--grey);font-weight:500}
+@media (max-width:900px){.logos-row{justify-content:center}.logos-row .wm{font-size:16px}}
+
+/* cinematic demo */
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:18px}
+.stepb{text-align:left;padding-top:14px;position:relative;font-size:14.5px;color:var(--grey);font-weight:500;transition:color .3s}
+.stepb::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--line);border-radius:2px}
+.stepb::after{content:"";position:absolute;left:0;top:0;height:2px;width:calc(var(--f,0) * 100%);background:var(--ink);border-radius:2px}
+.stepb.on{color:var(--ink)}
+.stepb.done{color:var(--ink-2)}
+/* pinned: the section holds while the six stages play through with scroll */
+.demo-pin{position:relative;height:calc(100vh + 6 * 48vh)}
+.demo-stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:66px}
+.demo-pin .head{margin-bottom:clamp(24px,3vw,36px)}
+.demo-stick>.wrap{width:100%;min-width:0}
+@media (max-width:600px){.demo-pin .h2{font-size:28px}}
+.demo-pin.static{height:auto;padding-block:clamp(96px,11vw,160px)}
+.demo-pin.static .demo-stick{position:relative;height:auto;padding-top:0}
+/* spacing between the pinned demo and the Connect section (static mode already pads the demo itself) */
+.demo-pin+.sec{padding-top:0}
+.demo-pin:not(.static)+.sec{padding-top:clamp(72px,8vw,128px)}.frame{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#F7F2EB 0%,#EFE6DA 55%,#E8DCCB 100%);padding:56px 56px 0;box-shadow:0 0 0 1px var(--line)}
+.frame::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 80% 10%,rgba(255,255,255,.7),transparent 60%);pointer-events:none}
+.frame .fit{margin:0 auto}
+.frame .scr{border-radius:14px 14px 0 0;box-shadow:0 0 0 1px rgba(20,18,16,.06),0 30px 80px -30px rgba(60,35,10,.35)}
+.capt{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;max-width:calc(100% - 48px);background:rgba(28,28,28,.92);color:#fff;font-size:14.5px;line-height:1.35;padding:11px 16px;border-radius:12px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);text-align:center;transition:opacity .35s}
+.capt.swap{opacity:0}
+.spanes{position:relative;width:820px;height:540px}
+.spane{position:absolute;inset:0;opacity:0;transform:translateY(16px) scale(.985);transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
+.spane.on{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:900px){.steps{display:flex;overflow-x:auto;scrollbar-width:none;gap:20px;margin-inline:-24px;padding-inline:24px}.steps::-webkit-scrollbar{display:none}.stepb{flex:none;min-width:110px}.frame{padding:22px 16px 0}.capt{position:relative;left:auto;bottom:auto;transform:none;margin:14px auto 0;max-width:none;border-radius:10px;font-size:13.5px}.frame-out .capt{display:block}}
+
+/* photo cards carousel */
+.rowhead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(36px,4vw,56px)}
+.arrows{display:flex;gap:8px;flex:none}
+.arrows button{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:background .2s}
+.arrows button:hover{background:#ECEBE8}
+.arrows .ico{width:17px;height:17px}
+.ctrack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.ctrack::-webkit-scrollbar{display:none}
+.pcard{scroll-snap-align:start;display:flex;flex-direction:column;gap:18px;min-width:0}
+.pc-art{position:relative;aspect-ratio:1/1.04;border-radius:6px;overflow:hidden;background:#ddd}
+.pc-art .bgp{position:absolute;inset:-14px;background:center/cover no-repeat;filter:blur(3px) saturate(.92);transform:scale(1.04)}
+.pc-art .bgp::after{content:"";position:absolute;inset:0;background:rgba(20,15,10,.12)}
+.pcard p{margin:0;font-size:15.5px;line-height:1.5;color:var(--body);max-width:30em}
+.pcard p b{color:var(--ink);font-weight:560}
+@media (max-width:1000px){.ctrack{grid-auto-columns:78%}}
+@media (max-width:560px){.ctrack{grid-auto-columns:88%}}
+/* phone in card */
+.phn{position:absolute;left:50%;top:9%;width:62%;max-width:290px;transform:translateX(-50%);aspect-ratio:9/17;border-radius:38px;background:#111;padding:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.phn-in{height:100%;border-radius:31px;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-size:11.5px;line-height:1.4}
+.phn-bar{background:var(--teal);color:#fff;padding:26px 12px 10px;display:flex;align-items:center;gap:8px}
+.phn-bar .av{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.phn-bar .av svg{width:15px;height:15px}
+.phn-bar b{display:block;font-size:12px;font-weight:600}
+.phn-bar small{display:block;font-size:10px;opacity:.8}
+.phn-chat{flex:1;background:#F2EEE8;padding:10px;display:flex;flex-direction:column;gap:7px}
+.bb{max-width:86%;padding:7px 9px 5px;border-radius:10px;background:#fff;align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.bb.o{align-self:flex-end;background:#DCEEE8}
+.bb time{display:block;font-size:9px;color:var(--grey);text-align:right}
+.bb .sl{display:grid;gap:4px;margin-top:6px}
+.bb .sl span{text-align:center;padding:5px;border-radius:7px;background:#fff;color:var(--teal);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.sysp{align-self:center;font-size:10px;font-weight:500;padding:4px 9px;border-radius:999px;background:var(--ink);color:#fff;display:flex;gap:6px;align-items:center}
+.sysp i{width:6px;height:6px;border-radius:2px;transform:rotate(-22deg);background:var(--saffron)}
+/* chat panel in card */
+.askp{position:absolute;left:9%;right:9%;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.96);border-radius:16px;padding:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.askp .q{align-self:flex-end;background:var(--ink);color:#fff;padding:9px 12px;border-radius:12px 12px 4px 12px;max-width:88%}
+.askp .done{font-size:11.5px;color:var(--grey);display:flex;align-items:center;gap:6px}
+.askp .done .ico{width:13px;height:13px;color:var(--teal)}
+.askp .rw{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:9px;background:var(--soft);font-variant-numeric:tabular-nums}
+.askp .rw b{font-weight:560}.askp .rw em{font-style:normal;color:var(--brick);font-weight:560}
+.askp .acts{display:flex;gap:6px}
+.askp .acts span{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--soft);font-weight:500}
+/* roles orbit */
+.orbit{position:absolute;inset:0}
+.orbit .core{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:20px;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
+.orbit .core svg{width:40px;height:40px}
+.orbit .rp{position:absolute;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 6px;border-radius:999px;background:rgba(255,255,255,.95);font-size:13px;font-weight:560;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);white-space:nowrap}
+.orbit .rp i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:600}
+.orbit .rp small{color:var(--grey);font-weight:400;font-size:12px}
+/* site app card */
+.sitep{position:absolute;left:50%;top:9%;width:62%;max-width:290px;transform:translateX(-50%);aspect-ratio:9/17;border-radius:38px;background:#111;padding:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.sitep .in{height:100%;border-radius:31px;background:#fff;overflow:hidden;font-size:12px}
+.sitep .tp{padding:26px 14px 8px}
+.sitep .tp b{display:block;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.sitep .tp small{color:var(--grey)}
+.sitep .ph{margin:4px 10px;height:34%;border-radius:12px;background:center/cover}
+.sitep .ck{display:flex;align-items:center;gap:8px;padding:6px 14px;color:var(--ink-2)}
+.sitep .ck i{width:15px;height:15px;border-radius:5px;background:var(--teal);display:grid;place-items:center;flex:none}
+.sitep .ck i svg{width:10px;height:10px;stroke:#fff;stroke-width:3;fill:none}
+.sitep .ck i.o{background:none;box-shadow:0 0 0 1.5px var(--line-2) inset}
+.sitep .btnc{margin:8px 12px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:560}
+
+/* (operate devices now live in the hero sequence rig above) */
+.os-top{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.os-top .lg{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.85);display:grid;place-items:center}
+.os-top .lg svg{width:17px;height:17px}
+.os-top .rt{display:flex;align-items:center;gap:8px}
+.os-top .avs{display:flex}
+.os-top .avs i{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.9);margin-left:-7px;font-style:normal;font-size:9px;font-weight:600;color:#fff;display:grid;place-items:center}
+.os-top .inv{font-size:11.5px;font-weight:560;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.85)}
+.os-hello{position:absolute;left:0;right:0;top:74px;text-align:center;z-index:2;color:var(--ink)}
+.os-hello b{display:block;font-size:24px;font-weight:560;letter-spacing:-.03em}
+.os-hello span{display:block;font-size:24px;font-weight:560;letter-spacing:-.03em;color:rgba(15,15,15,.5)}
+.os-ask{width:420px;margin:16px auto 0;height:70px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 10px 30px -12px rgba(0,0,0,.25);padding:10px 12px;text-align:left;font-size:12.5px;color:var(--grey);position:relative}
+.os-ask i{position:absolute;right:10px;bottom:10px;width:24px;height:24px;border-radius:50%;background:#E8E6E2}
+.os-chips{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.os-chips span{font-size:11px;font-weight:500;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--ink-2)}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
+.ai{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--ink-2)}
+.appi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--c,var(--teal));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 6px rgba(0,0,0,.15),0 4px 10px -4px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.appi::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%)}
+.appi .ico{width:22px;height:22px;stroke-width:1.9;position:relative}
+.mphone{position:absolute;right:20px;top:170px;width:290px;height:560px;border-radius:46px;background:#111;padding:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);z-index:3}
+.mphone .in{position:relative;height:100%;border-radius:37px;overflow:hidden;background:center 60%/cover no-repeat}
+.mphone .in::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.05) 50%,rgba(0,0,0,.05))}
+.mphone .tm{position:absolute;left:24px;top:16px;font-size:12px;font-weight:600}
+.mphone .isl{position:absolute;left:50%;top:10px;width:84px;height:24px;margin-left:-42px;border-radius:20px;background:#111}
+.mphone .hl{position:absolute;left:0;right:0;top:96px;text-align:center}
+.mphone .hl b{display:block;font-size:19px;font-weight:560;letter-spacing:-.03em}
+.mphone .hl span{display:block;font-size:19px;font-weight:560;letter-spacing:-.03em;color:rgba(15,15,15,.5)}
+.mphone .ask{margin:14px 16px 0;height:38px;border-radius:999px;background:rgba(255,255,255,.92);font-size:11.5px;color:var(--grey);display:flex;align-items:center;padding:0 14px}
+.mphone .icons{position:absolute;left:18px;right:18px;bottom:40px;gap:14px 8px}
+.mphone .ai{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+
+/* free tools */
+.toolframe{border-radius:18px;background:linear-gradient(160deg,#F7F2EB,#EFE6DA 60%,#E9DECE);padding:clamp(16px,3.5vw,48px);box-shadow:0 0 0 1px var(--line)}
+.toolframe .boq{box-shadow:0 30px 70px -40px rgba(60,35,10,.45)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.tool{border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column}
+.tool .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tool .tx b{font-size:16.5px;font-weight:560;letter-spacing:-.015em}
+.tool .tx p{margin:0;font-size:14.5px;color:var(--body);line-height:1.5}
+.tool .tx .link{margin-top:auto;padding-top:12px;font-size:14px}
+@media (max-width:1100px){.tools{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tools{grid-template-columns:1fr}}
+
+/* dark band: cost */
+.band{background:var(--night);color:#fff}
+.band .label{color:#fff}
+.band .h2 .g{color:#8F8F8F}
+.band .sub{color:#A3A3A3}
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.sliders{display:flex;flex-direction:column;gap:30px;margin-top:40px;max-width:520px}
+.rng label{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:#B5B5B5}
+.rng label output{font-size:20px;color:#fff;font-weight:500;font-variant-numeric:tabular-nums}
+.rng input{width:100%;margin-top:12px}
+.nums{display:flex;flex-direction:column;gap:0}
+.num{padding:26px 0;border-top:1px solid rgba(255,255,255,.12)}
+.num:first-child{border-top:0;padding-top:0}
+.num small{display:block;font-size:15px;color:#A3A3A3}
+.num b{display:block;font-size:clamp(48px,5.4vw,80px);line-height:1;letter-spacing:-.045em;font-weight:500;margin-top:10px;font-variant-numeric:tabular-nums}
+.num b.sf{color:var(--saffron)}
+.num p{margin:10px 0 0;font-size:15px;color:#A3A3A3}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:88px}
+.feat{border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+.feat b{display:block;font-size:15.5px;font-weight:560;margin-bottom:6px}
+.feat span{font-size:15px;color:#A3A3A3;line-height:1.5}
+@media (max-width:960px){.cost{grid-template-columns:1fr;gap:48px}.feats{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.feats{grid-template-columns:1fr}}
+
+/* modules pyramid */
+.pyr{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:64px}
+.pyr .row{display:flex;gap:14px;justify-content:center}
+.mod{position:relative}
+.mod .appi{width:76px;height:76px;border-radius:20px;transition:transform .35s var(--ease)}
+.mod .appi .ico{width:32px;height:32px;stroke-width:1.7}
+.mod:hover .appi{transform:translateY(-4px)}
+.mod .tip{position:absolute;left:50%;top:-38px;transform:translate(-50%,4px);white-space:nowrap;font-size:12.5px;font-weight:500;padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.mod:hover .tip,.mod:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.modnames{margin-top:22px;font-size:14px;color:var(--grey);max-width:44em;margin-inline:auto;line-height:1.7}
+@media (max-width:700px){.mod .appi{width:54px;height:54px;border-radius:15px}.mod .appi .ico{width:24px;height:24px}.pyr .row{gap:9px}.pyr{gap:9px}}
+
+/* final */
+.final{background:var(--night);color:#fff;text-align:center}
+.final .h2{color:#fff}
+.final .signup{margin:34px auto 0;width:min(520px,100%);height:58px;display:flex;align-items:center;gap:6px;padding:0 7px 0 22px;border-radius:999px;background:#fff}
+.final .signup input{flex:1;min-width:0;border:0;outline:none;background:none;font-size:15.5px;color:var(--ink)}
+.final .signup input::placeholder{color:var(--grey)}
+.final .signup .btn{height:44px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chipb{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px 0 7px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line-2);font-size:14px;font-weight:500;line-height:1;color:var(--ink-2);white-space:nowrap;transition:background .2s}
+.chipb:hover{background:var(--soft)}
+.chipb i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-style:normal}
+.chipb i .ico{width:14px;height:14px;stroke-width:2;display:block}
+.final .chips .chipb{background:#2A2A2A;box-shadow:none;color:#E5E5E5}
+.final .chips .chipb:hover{background:#333}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:96px;text-align:left}
+.way{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;display:flex;flex-direction:column;gap:6px}
+.way small{font-size:13.5px;color:var(--saffron);font-weight:500}
+.way b{font-size:17px;font-weight:560}
+.way span{font-size:15px;color:#A3A3A3;line-height:1.5}
+.way a{margin-top:8px;color:#fff}
+@media (max-width:800px){.ways{grid-template-columns:1fr}}
+
+/* footer */
+.foot{padding-block:72px 40px;font-size:14.5px;color:var(--body)}
+.foot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:32px}
+.foot h6{margin:0 0 14px;font-size:14.5px;font-weight:560;color:var(--ink)}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.foot a:hover{color:var(--ink)}
+.foot address{font-style:normal;line-height:1.6}
+.foot-bot{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot-bot .r{display:flex;gap:20px;color:var(--grey);font-size:13.5px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* shared fit helper */
+.fit{position:relative;width:100%}
+.fit>.fi{transform-origin:0 0;position:absolute;left:0;top:0}
+
+/* reveal */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  @keyframes rv{from{opacity:.001;transform:translateY(32px)}to{opacity:1;transform:none}}
+}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="4 2 118 118"><polygon points="68,6 98,18 84,49 55,35" fill="#D34A22"/><polygon points="87,52 119,65 104,96 74,84" fill="#FFB000"/><polygon points="41,73 73,85 57,116 28,102" fill="#992700"/><polygon points="20,25 52,38 36,69 8,55" fill="#3D7F72"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.3 3.3 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2h9A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+    <symbol id="i-hat" viewBox="0 0 24 24"><path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M10 8.4V5.5h4v2.9"/></symbol>
+    <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 4h10M7 8.5h10M9.5 4c3.6 0 5 1.9 5 4.3S12.7 13 9.5 13H7.5l7 7"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.7 5 5 1.7-5 1.7-1.7 5-1.7-5-5-1.7 5-1.7z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 9 4.5-9 4.5L3 8z"/><path d="m3 12.5 9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8.5 9h7M8.5 12.5h4"/></symbol>
+    <symbol id="i-task" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><circle cx="12" cy="11" r="2.6"/><path d="M8 17c.8-1.8 2.2-2.6 4-2.6s3.2.8 4 2.6M9.5 5V3.5h5V5"/></symbol>
+    <symbol id="i-boxes" viewBox="0 0 24 24"><rect x="3.5" y="12" width="8" height="8" rx="1"/><rect x="12.5" y="12" width="8" height="8" rx="1"/><rect x="8" y="4" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M10 5v14M10 12h10.5"/></symbol>
+    <symbol id="i-gantt" viewBox="0 0 24 24"><path d="M4 6h8M7 11h9M11 16h9"/><path d="M4 3v18"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="zygn home"><svg aria-hidden="true"><use href="#logo"/></svg>zygn</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#demo">Product</a><a href="#modules">Solutions</a><a href="#tools">Free tools</a><a href="#customers">Customers</a><a href="#start">Pricing</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="txt" href="#">Log in</a>
+      <a class="btn btn-out btn-sm" href="#start">Book a demo</a>
+      <a class="btn btn-red btn-sm" href="#start">Start free</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO → IMMERSIVE ZOOM → iMAC → LIVE BOQ -->
+<section class="seq" id="seq" aria-label="Introduction">
+  <div class="seq-sticky">
+    <div class="hero-block">
+      <div class="hb-photo"><img src="https://images.unsplash.com/photo-1617596225496-1d9da33a144b?w=2600&q=82&auto=format&fit=crop" alt="A calm, minimal living room in soft muted tones" fetchpriority="high"></div>
+      <div class="hb-shade"></div><div class="hb-dim"></div>
+      <div class="hero-copy wrap">
+        <span class="chip"><svg aria-hidden="true"><use href="#logo"/></svg>The interior operating system</span>
+        <h1 id="hero-h">Design the space.<br><span class="soft">zygn runs the studio.</span></h1>
+        <p class="hero-sub">Leads, BOQs, purchase orders, site updates and invoices, out of WhatsApp groups and spreadsheets and into one calm system built for interior studios in India.</p>
+        <div class="hero-actions">
+          <form class="hsignup" onsubmit="event.preventDefault()">
+            <label for="hero-email" class="sr">Work email</label>
+            <input id="hero-email" type="email" placeholder="Your work email" autocomplete="email">
+            <button class="btn btn-red" type="submit">Start free</button>
+          </form>
+          <a class="btn btn-glass" href="#start"><svg class="ico" style="width:14px;height:14px;fill:currentColor;stroke:none"><use href="#i-play"/></svg>Explore a live studio</a>
+        </div>
+        <div class="hnote">
+          <span><svg class="ico"><use href="#i-check"/></svg>14-day free trial</span>
+          <span><svg class="ico"><use href="#i-check"/></svg>No credit card</span>
+          <span>Prefer a walkthrough? <a href="#start">Book a demo</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="seq-light"></div>
+
+    <div class="op-head wrap">
+      <div class="heads">
+        <div class="head-a"><span class="label">Operate</span><h2 class="h2">Stop chasing updates across fourteen chats.<br><span class="g">zygn becomes your studio's home.</span></h2></div>
+        <div class="head-b"><span class="label"><span class="live">Live</span> Free tool · No signup</span><h2 class="h2">Make a real BOQ, right here.<br><span class="g">Pick a room, a size and a finish.</span></h2></div>
+      </div>
+    </div>
+
+    <div class="rig-box" id="rigBox">
+      <div class="rig" id="rig">
+        <div class="imac">
+          <div class="imac-body"><span class="imac-cam"></span><div class="imac-chin"></div></div>
+          <div class="screen" id="screen">
+
+            <!-- layer 3: the studio dashboard (what you see in the hero) -->
+            <div class="layer l-dash" id="lDash" aria-hidden="true">
+              <div class="app">
+                <aside class="ui-side">
+                  <div class="ui-brand"><svg><use href="#logo"/></svg>zygn</div>
+                  <div class="ui-ws"><span class="av">SK</span><span><b>Studio Kaavya</b><small>Bengaluru · 14 people</small></span><svg class="ico"><use href="#i-chev"/></svg></div>
+                  <nav class="ui-nav">
+                    <a class="on"><svg class="ico"><use href="#i-home"/></svg>Home</a>
+                    <a><svg class="ico"><use href="#i-users"/></svg>Leads<span class="n">12</span></a>
+                    <a><svg class="ico"><use href="#i-folder"/></svg>Projects<span class="n">18</span></a>
+                    <a><svg class="ico"><use href="#i-file"/></svg>BOQ &amp; quotes</a>
+                    <a><svg class="ico"><use href="#i-box"/></svg>Procurement</a>
+                    <a><svg class="ico"><use href="#i-hat"/></svg>Site</a>
+                    <a><svg class="ico"><use href="#i-rupee"/></svg>Accounts</a>
+                    <a><svg class="ico"><use href="#i-cal"/></svg>Calendar</a>
+                  </nav>
+                  <div class="ui-label">Pinned</div>
+                  <nav class="ui-nav">
+                    <a><span class="tile" style="margin:0 4px"></span>Mehta Residence</a>
+                    <a><span class="tile s" style="margin:0 4px"></span>Iyer Villa</a>
+                    <a><span class="tile t" style="margin:0 4px"></span>Café Nilgiri</a>
+                  </nav>
+                  <div class="ui-ask"><b><svg class="ico"><use href="#i-spark"/></svg>Ask zygn</b><p>Answers from your live projects.</p><span>Which BOQs are pending?</span></div>
+                </aside>
+                <div class="ui-main">
+                  <div class="ui-top">
+                    <div class="ui-search"><svg class="ico"><use href="#i-search"/></svg>Search clients, BOQs, POs…<kbd>⌘K</kbd></div>
+                    <div class="sp"></div>
+                    <div class="avs"><i style="background:var(--terracotta)">AR</i><i style="background:var(--teal)">RK</i><i style="background:var(--brick)">FS</i><i style="background:#8a847b">+9</i></div>
+                    <span class="ui-iconbtn"><svg class="ico"><use href="#i-bell"/></svg></span>
+                    <span class="ui-new"><svg class="ico"><use href="#i-plus"/></svg>New project</span>
+                  </div>
+                  <div class="ui-body">
+                    <div>
+                      <div class="ui-greet">
+                        <div><h4>Good morning, Ananya</h4><p>4 approvals waiting · 2 site visits today · Sat, 28 Nov</p></div>
+                        <div class="seg"><span>Week</span><span class="on">Month</span><span>Quarter</span></div>
+                      </div>
+                      <div class="kpis">
+                        <div class="kpi"><small>Total pipeline</small><b>₹9.45 Cr</b><em>+14% vs last month</em>
+                          <svg class="spark" viewBox="0 0 120 24" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3D7F72" stop-opacity=".25"/><stop offset="1" stop-color="#3D7F72" stop-opacity="0"/></linearGradient></defs><path d="M0 19 L15 17 L30 18 L45 13 L60 14 L75 9 L90 10 L105 5 L120 3 L120 24 L0 24Z" fill="url(#sg)"/><path d="M0 19 L15 17 L30 18 L45 13 L60 14 L75 9 L90 10 L105 5 L120 3" fill="none" stroke="#3D7F72" stroke-width="1.6"/></svg></div>
+                        <div class="kpi"><small>Active projects</small><b>18</b><div class="bar"><i style="width:33%;background:var(--terracotta)"></i><i style="width:17%;background:var(--saffron)"></i><i style="width:50%;background:var(--teal)"></i></div><div class="meta">6 design · 3 procurement · 9 on site</div></div>
+                        <div class="kpi"><small>Collected this month</small><b>₹42.6L</b><div class="bar"><i style="width:73%;background:var(--ink)"></i></div><div class="meta">of ₹58.2L due · 73%</div></div>
+                        <div class="kpi"><small>BOQs sent</small><b>23</b><div class="bar"><i style="width:39%;background:var(--teal)"></i></div><div class="meta">9 approved by clients</div></div>
+                      </div>
+                      <div class="ui-rowhead"><h5>Active projects</h5><div class="tabs"><span class="on">All 18</span><span>Design 6</span><span>On site 9</span></div></div>
+                      <div class="projs">
+                        <div class="proj"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=560&q=70&auto=format&fit=crop)"><span class="st" style="--c:var(--terracotta)">Design · v3 renders</span></div><div class="bd"><b>Mehta Residence</b><small>4BHK · Koramangala</small><div class="prog"><span class="track"><i style="width:42%;background:var(--terracotta)"></i></span>42%</div><div class="ft"><small>Budget</small><b>₹38.5L</b></div></div></div>
+                        <div class="proj"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?w=560&q=70&auto=format&fit=crop)"><span class="st" style="--c:var(--saffron)">Procurement</span></div><div class="bd"><b>Iyer Villa</b><small>Villa · Whitefield</small><div class="prog"><span class="track"><i style="width:61%;background:var(--saffron)"></i></span>61%</div><div class="ft"><small>Budget</small><b>₹1.2 Cr</b></div></div></div>
+                        <div class="proj"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1615873968403-89e068629265?w=560&q=70&auto=format&fit=crop)"><span class="st" style="--c:var(--teal)">On site</span></div><div class="bd"><b>Café Nilgiri</b><small>Fit-out · Indiranagar</small><div class="prog"><span class="track"><i style="width:78%;background:var(--teal)"></i></span>78%</div><div class="ft"><small>Budget</small><b>₹24.0L</b></div></div></div>
+                      </div>
+                      <div class="ui-rowhead" style="margin:16px 0 8px"><h5>This week</h5><div class="tabs"><span>23 – 28 Nov</span></div></div>
+                      <div class="wk">
+                        <div class="wk-h"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span class="today">Sat</span></div>
+                        <div class="wk-r"><span>Mehta</span><i style="grid-column:2/5;--c:var(--terracotta)">Renders v3 → client</i><i style="grid-column:6/8;--c:var(--terracotta)">Walkthrough</i></div>
+                        <div class="wk-r"><span>Iyer Villa</span><i style="grid-column:3/6;--c:var(--saffron)">Ply &amp; laminate delivery</i><i style="grid-column:6/8;--c:var(--teal)">Carpentry starts</i></div>
+                        <div class="wk-r"><span>Nilgiri</span><i style="grid-column:2/4;--c:var(--teal)">Lighting install</i><i style="grid-column:4/8;--c:var(--brick)">Snag list &amp; handover prep</i></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="panel">
+                        <h5>Waiting on clients <span>3 OPEN</span></h5>
+                        <div class="appr"><i class="sw m-oak"></i><div class="tx"><b>Master wardrobe shutters</b><small>Oak Natural · 1 mm laminate · Mehta</small></div><span class="go">Nudge</span></div>
+                        <div class="appr"><i class="sw m-terrazzo"></i><div class="tx"><b>Kitchen backsplash</b><small>Terrazzo Grigio · Iyer Villa</small></div><span class="go">Nudge</span></div>
+                        <div class="appr"><i class="sw m-velvet"></i><div class="tx"><b>Lounge banquette</b><small>Deep Teal velvet · Café Nilgiri</small></div><span class="go">Nudge</span></div>
+                      </div>
+                      <div class="panel">
+                        <h5>Today on site <span>LIVE</span></h5>
+                        <div class="tl">
+                          <div class="tl-i" style="--c:var(--teal)"><time>09:40 · Rohit K.</time><p><b>False ceiling framing done</b> at Iyer Villa</p><div class="thumbs"><i style="background-image:url(https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=120&q=60&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=120&q=60&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=120&q=60&auto=format&fit=crop)"></i></div></div>
+                          <div class="tl-i" style="--c:var(--saffron)"><time>11:15 · Farah S.</time><p><b>PO #214 delivered</b>, Century Ply 18 mm BWP × 42</p></div>
+                          <div class="tl-i" style="--c:var(--brick)"><time>12:30 · Site issue</time><p><b>Shift 2 switch points</b>, master bedroom<span class="tag" style="background:color-mix(in srgb,var(--brick) 12%,#fff);color:var(--brick)">Open</span></p></div>
+                          <div class="tl-i" style="--c:var(--terracotta)"><time>16:00 · Ananya R.</time><p><b>Material walkthrough</b> with the Mehtas at the Stone Gallery</p></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- layer 1: the iMac home screen -->
+            <div class="layer l-os" id="lOs" aria-hidden="true" style="background-image:url(https://images.unsplash.com/photo-1617596225496-1d9da33a144b?w=1800&q=75&auto=format&fit=crop)">
+              <div class="os-top"><span class="lg"><svg><use href="#logo"/></svg></span><span class="rt"><span class="avs"><i style="background:var(--terracotta)">AR</i><i style="background:var(--teal)">RK</i><i style="background:var(--brick)">FS</i></span><span class="inv">Invite</span></span></div>
+              <div class="os-hello"><b>Good morning, Ananya</b><span>What's next for Studio Kaavya?</span>
+                <div class="os-ask">Ask or find anything in your studio<i></i></div>
+                <div class="os-chips"><span>New project</span><span>Import an Excel BOQ</span><span>Connect WhatsApp</span></div>
+              </div>
+              <div class="osg p1"><h6>Projects <svg class="ico" style="width:13px;height:13px;transform:rotate(-90deg)"><use href="#i-chev"/></svg></h6>
+                <div class="r"><i style="background-image:url(https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=120&q=60&auto=format&fit=crop)"></i><span><b>Mehta Residence</b><small>Design · v3 renders</small></span></div>
+                <div class="r"><i style="background-image:url(https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?w=120&q=60&auto=format&fit=crop)"></i><span><b>Iyer Villa</b><small>Procurement · 61%</small></span></div>
+                <div class="r"><i style="background-image:url(https://images.unsplash.com/photo-1615873968403-89e068629265?w=120&q=60&auto=format&fit=crop)"></i><span><b>Café Nilgiri</b><small>On site · 78%</small></span></div>
+              </div>
+              <div class="osg p2"><div class="icons">
+                <span class="ai"><i class="appi" style="--c:var(--teal)"><svg class="ico"><use href="#i-funnel"/></svg></i>Sales</span>
+                <span class="ai"><i class="appi" style="--c:var(--terracotta)"><svg class="ico"><use href="#i-layers"/></svg></i>Design</span>
+                <span class="ai boq-app" id="boqApp"><i class="appi" style="--c:var(--ochre)"><svg class="ico"><use href="#i-file"/></svg></i>BOQ</span>
+                <span class="ai"><i class="appi" style="--c:var(--brick)"><svg class="ico"><use href="#i-box"/></svg></i>Orders</span>
+                <span class="ai"><i class="appi" style="--c:var(--teal-deep)"><svg class="ico"><use href="#i-hat"/></svg></i>Site</span>
+                <span class="ai"><i class="appi" style="--c:var(--clay)"><svg class="ico"><use href="#i-boxes"/></svg></i>Stock</span>
+                <span class="ai"><i class="appi" style="--c:#2B2B2B"><svg class="ico"><use href="#i-rupee"/></svg></i>Accounts</span>
+                <span class="ai"><i class="appi" style="--c:#7A4A3A"><svg class="ico"><use href="#i-badge"/></svg></i>Team</span>
+              </div></div>
+              <div class="osg p3"><h6>Ask zygn</h6>
+                <div class="q">Which approvals are still pending?</div>
+                <div class="q">What's due from clients this week?</div>
+                <div class="q">Which sites have open issues?</div>
+                <div class="q">Draft a reminder to the Mehtas</div>
+              </div>
+            </div>
+
+            <!-- layer 2: the live BOQ estimator, launched from the BOQ icon -->
+            <div class="layer l-boq" id="lBoq">
+              <div class="win">
+                <div class="win-top"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>zygn</span><span class="crumb">Free tools / BOQ estimator</span><span class="sp"></span><span class="live">Live</span><span class="nosign">No signup needed</span></div>
+                <div class="win-body" data-boq>
+                  <div class="boq-ctrl">
+                    <h3 class="h3">BOQ estimator</h3>
+                    <p>Pick a room, set the carpet area and choose a finish. You get a line-item BOQ with GST in seconds.</p>
+                    <div class="fld"><span>Room</span>
+                      <div class="segm b-room" role="group" aria-label="Room">
+                        <button type="button" aria-pressed="true" data-v="living">Living</button>
+                        <button type="button" aria-pressed="false" data-v="kitchen">Kitchen</button>
+                        <button type="button" aria-pressed="false" data-v="bedroom">Bedroom</button>
+                        <button type="button" aria-pressed="false" data-v="2bhk">Full 2BHK</button>
+                      </div>
+                    </div>
+                    <div class="fld light-range"><span><label for="b-area-1">Carpet area</label><output class="b-area-o">280 sq ft</output></span><input id="b-area-1" class="b-area" type="range" min="150" max="600" step="10" value="280"></div>
+                    <div class="fld"><span>Finish</span>
+                      <div class="finishes b-fin" role="group" aria-label="Finish">
+                        <button type="button" aria-pressed="false" data-v="0"><i class="m-linen"></i><b>Essential</b><small>Laminate, gypsum</small></button>
+                        <button type="button" aria-pressed="true" data-v="1"><i class="m-oak"></i><b>Premium</b><small>Veneer, cove light</small></button>
+                        <button type="button" aria-pressed="false" data-v="2"><i class="m-brass"></i><b>Luxe</b><small>Lacquer, brass, stone</small></button>
+                      </div>
+                    </div>
+                    <div class="act">
+                      <a class="btn btn-red" href="#start">Save &amp; send to client · free<svg class="ico"><use href="#i-arrow"/></svg></a>
+                      <small>Saving creates your free zygn workspace. Every rate stays editable.</small>
+                    </div>
+                  </div>
+                  <div class="boq-doc">
+                    <div class="sheet" aria-live="polite">
+                      <div class="sheet-h"><span class="brand"><svg><use href="#logo"/></svg>zygn</span><div class="ref">Estimate<br><b class="b-ref">EST-2611-0280</b><br>28 Nov 2026</div></div>
+                      <div class="sheet-meta"><div><small>Room</small><span class="b-m-room">Living room</span></div><div><small>Area</small><span class="b-m-area">280 sq ft</span></div><div><small>Finish</small><span class="b-m-fin">Premium</span></div></div>
+                      <table>
+                        <thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead>
+                        <tbody class="b-rows"></tbody>
+                        <tfoot>
+                          <tr><td>Subtotal</td><td></td><td class="r b-sub">₹0</td></tr>
+                          <tr><td>GST @ 18%</td><td></td><td class="r b-gst">₹0</td></tr>
+                          <tr class="gt"><td>Estimated total</td><td></td><td class="r b-tot">₹0</td></tr>
+                        </tfoot>
+                      </table>
+                      <div class="sheet-foot"><span>Indicative Bengaluru rates, Nov 2026. Range ±10%.</span><span>Page 1 of 1</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <span class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M6 3.5v18.2l4.6-4.3 3 6.8 3.3-1.5-3-6.6 6.3-.4z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+        <div class="stand"></div><div class="stand-foot"></div>
+        <div class="mphone" id="phone" aria-hidden="true"><div class="in" style="background-image:url(https://images.unsplash.com/photo-1617596225496-1d9da33a144b?w=800&q=70&auto=format&fit=crop)">
+          <span class="isl"></span><span class="tm">9:41</span>
+          <div class="hl"><b>Good morning, Rohit</b><span>2 sites today</span><div class="ask">Ask or log something</div></div>
+          <div class="icons">
+            <span class="ai"><i class="appi" style="--c:var(--teal-deep)"><svg class="ico"><use href="#i-hat"/></svg></i>Site</span>
+            <span class="ai"><i class="appi" style="--c:var(--brick)"><svg class="ico"><use href="#i-alert"/></svg></i>Issues</span>
+            <span class="ai"><i class="appi" style="--c:var(--ochre)"><svg class="ico"><use href="#i-box"/></svg></i>Orders</span>
+            <span class="ai"><i class="appi" style="--c:var(--terracotta)"><svg class="ico"><use href="#i-cam"/></svg></i>Photos</span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="logos" id="customers" aria-label="Customers">
+  <div class="wrap logos-row">
+    <span class="wm" style="font-weight:300;letter-spacing:.18em;font-size:15px">ALPHA LIVING</span>
+    <span class="wm" style="font-weight:650;letter-spacing:-.04em">alurhome</span>
+    <span class="wm" style="font-weight:700;letter-spacing:.12em;font-size:15px">DADODEC</span>
+    <span class="cap">Interior studios across India run on zygn</span>
+    <span class="wm" style="font-weight:400;font-style:italic;letter-spacing:-.03em">Decorex</span>
+    <span class="wm" style="font-weight:500;letter-spacing:.2em;font-size:14px">LUX INTERIORS</span>
+    <span class="wm" style="font-weight:450;letter-spacing:-.02em;font-size:21px">urbano</span>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo-pin" id="demo" aria-labelledby="demo-h">
+  <div class="demo-stick"><div class="wrap">
+    <div class="head center">
+      <h2 class="h2" id="demo-h">Got a project in fourteen WhatsApp groups?<br>Put it in one place.</h2>
+    </div>
+    <div class="demo" id="demoBox">
+      <div class="steps" role="tablist" aria-label="Project stages">
+        <button class="stepb on" role="tab" aria-selected="true">Enquiry</button>
+        <button class="stepb" role="tab" aria-selected="false">Design</button>
+        <button class="stepb" role="tab" aria-selected="false">BOQ &amp; quote</button>
+        <button class="stepb" role="tab" aria-selected="false">Procurement</button>
+        <button class="stepb" role="tab" aria-selected="false">Site</button>
+        <button class="stepb" role="tab" aria-selected="false">Handover</button>
+      </div>
+      <div class="frame-out">
+        <div class="frame">
+          <div class="fit" data-w="820" data-h="540" data-max="1.32">
+            <div class="fi"><div class="spanes"><div class="spane on">
+                <div class="scr"><div class="scr-top"><h6>Leads</h6><span class="crumb">/ Pipeline · September</span><span class="sp"></span><span class="pill"><svg class="ico"><use href="#i-chat"/></svg>New from WhatsApp</span><span class="pill dk"><svg class="ico"><use href="#i-plus"/></svg>Add lead</span></div>
+                  <div class="scr-body"><div class="kan">
+                    <div class="kcol"><h6>New enquiry <span>4</span></h6>
+                      <div class="kc hl"><b>Kapoor family</b><small>3BHK · Indiranagar · 1,480 sq ft</small><div class="row"><span class="src" style="--c:var(--teal)">WhatsApp · 7:02 PM</span><span class="amt">₹18L</span></div></div>
+                      <div class="kc"><b>Arjun Malhotra</b><small>Villa · Sarjapur</small><div class="row"><span class="src" style="--c:var(--terracotta)">Instagram</span><span class="amt">₹65L</span></div></div>
+                      <div class="kc"><b>The Brew Room</b><small>Café · HSR Layout</small><div class="row"><span class="src" style="--c:var(--brick)">Website</span><span class="amt">₹18L</span></div></div>
+                    </div>
+                    <div class="kcol"><h6>Site visit <span>3</span></h6>
+                      <div class="kc"><b>Kavya Menon</b><small>2BHK · JP Nagar</small><div class="row"><span class="src" style="--c:#9A6A00">Referral</span><span class="amt">₹14L</span></div></div>
+                      <div class="kc"><b>Deshpande family</b><small>4BHK · Yelahanka</small><div class="row"><span class="src" style="--c:var(--teal)">WhatsApp</span><span class="amt">₹41L</span></div></div>
+                    </div>
+                    <div class="kcol"><h6>Design pitch <span>2</span></h6>
+                      <div class="kc"><b>Nikhil &amp; Priya</b><small>3BHK · Bellandur</small><div class="row"><span class="src" style="--c:var(--terracotta)">Instagram</span><span class="amt">₹28L</span></div></div>
+                      <div class="kc"><b>Studio Loft</b><small>Office · MG Road</small><div class="row"><span class="src" style="--c:var(--brick)">Website</span><span class="amt">₹36L</span></div></div>
+                    </div>
+                    <div class="kcol" style="background:color-mix(in srgb,var(--teal) 10%,var(--stone))"><h6>Booked <span>2</span></h6>
+                      <div class="kc"><b>Iyer Villa</b><small>Villa · Whitefield</small><div class="row"><span class="src" style="--c:var(--teal)">Booked</span><span class="amt">₹1.2 Cr</span></div></div>
+                      <div class="kc"><b>Café Nilgiri</b><small>Fit-out · Indiranagar</small><div class="row"><span class="src" style="--c:var(--teal)">Booked</span><span class="amt">₹24L</span></div></div>
+                    </div>
+                  </div></div></div>
+              </div>
+<div class="spane">
+                <div class="scr"><div class="scr-top"><h6>Living room renders</h6><span class="crumb">/ Kapoor Residence</span><span class="sp"></span><span class="pill">Shared with client</span><span class="pill dk">Share link</span></div>
+                  <div class="scr-body"><div class="dz">
+                    <div class="render" style="background-image:url(https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=1100&q=75&auto=format&fit=crop)">
+                      <div class="vers"><span>v1</span><span>v2</span><span class="on">v3</span></div>
+                      <span class="pin" style="left:46%;top:50%">1</span><span class="pin" style="left:70%;top:36%">2</span>
+                      <div class="approved"><i><svg viewBox="0 0 24 24" fill="none"><use href="#i-check"/></svg></i>Approved by client · 13 Sep</div>
+                    </div>
+                    <div class="thread">
+                      <div class="cmt"><div class="h"><i style="background:#8a847b">NK</i><b>N. Kapoor</b><time>12 Sep</time></div><p><span class="n">1</span>Can the fireplace wall be in a warmer stone?</p></div>
+                      <div class="cmt"><div class="h"><i style="background:var(--terracotta)">AR</i><b>Ananya</b><time>12 Sep</time></div><p>Updated in v3 with travertine. Swatch below.</p><div class="mats"><span><i class="m-travertine"></i>Travertine</span><span><i class="m-oak"></i>Oak</span></div></div>
+                      <div class="cmt"><div class="h"><i style="background:#8a847b">NK</i><b>N. Kapoor</b><time>13 Sep</time></div><p><span class="n">2</span>Love it. Approved, please go ahead.</p></div>
+                      <div class="cmt" style="background:color-mix(in srgb,var(--teal) 9%,#fff)"><div class="h"><b style="color:var(--teal)">2 materials added to the BOQ</b></div></div>
+                    </div>
+                  </div></div></div>
+              </div>
+<div class="spane">
+                <div class="scr"><div class="scr-top"><h6>BOQ v5</h6><span class="crumb">/ Kapoor Residence</span><span class="sp"></span><span class="pill">v4 → v5 · 2 changes</span><span class="pill dk">Quote approved</span></div>
+                  <div class="scr-body">
+                    <table class="tbl">
+                      <thead><tr><th>Item</th><th>Specification</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead>
+                      <tbody>
+                        <tr class="grp"><td colspan="5">Living room</td></tr>
+                        <tr><td>Fireplace cladding</td><td><span class="sw m-travertine"></span>Travertine, honed<small>Changed in v5</small></td><td class="r">64 sq ft</td><td class="r">₹780</td><td class="r">₹49,920</td></tr>
+                        <tr><td>TV &amp; console unit</td><td><span class="sw m-oak"></span>Oak veneer, PU matt</td><td class="r">1 unit</td><td class="r">₹92,000</td><td class="r">₹92,000</td></tr>
+                        <tr><td>False ceiling</td><td>Gypsum with cove light</td><td class="r">310 sq ft</td><td class="r">₹145</td><td class="r">₹44,950</td></tr>
+                        <tr class="grp"><td colspan="5">Master bedroom</td></tr>
+                        <tr><td>Wardrobe, 4 shutters</td><td><span class="sw m-oak"></span>Oak Natural, 1 mm laminate</td><td class="r">72 sq ft</td><td class="r">₹2,250</td><td class="r">₹1,62,000</td></tr>
+                        <tr><td>Bed with hydraulic storage</td><td><span class="sw m-linen"></span>Linen upholstered headboard</td><td class="r">1 unit</td><td class="r">₹68,000</td><td class="r">₹68,000</td></tr>
+                        <tr><td colspan="5" style="color:var(--mute)">+ 22 more items across kitchen, kids' room and bathrooms</td></tr>
+                      </tbody>
+                    </table>
+                    <div class="boqfoot"><span>Subtotal ₹15,61,525</span><span>GST 18% ₹2,81,075</span><span>Total<b>₹18,42,600</b></span></div>
+                  </div></div>
+              </div>
+<div class="spane">
+                <div class="scr"><div class="scr-top"><h6>Purchase orders</h6><span class="crumb">/ Kapoor Residence</span><span class="sp"></span><span class="pill">Raised from BOQ v5</span><span class="pill dk"><svg class="ico"><use href="#i-plus"/></svg>Raise PO</span></div>
+                  <div class="scr-body">
+                    <table class="tbl">
+                      <thead><tr><th>PO</th><th>Vendor &amp; items</th><th>Expected</th><th class="r">Value</th><th>Status</th></tr></thead>
+                      <tbody>
+                        <tr><td>#184</td><td>Century Ply<small>18 mm BWP × 38 sheets</small></td><td>3 Oct</td><td class="r">₹1,74,800</td><td><span class="status" style="--c:var(--teal)">Delivered</span></td></tr>
+                        <tr><td>#185</td><td>Merino Laminates<small>Oak Natural 1 mm × 26</small></td><td>6 Oct</td><td class="r">₹46,800</td><td><span class="status" style="--c:var(--teal)">Delivered</span></td></tr>
+                        <tr><td>#186</td><td>Hettich<small>Soft-close hinges × 96</small></td><td>8 Oct</td><td class="r">₹30,720</td><td><span class="status" style="--c:#B57A00">In transit</span></td></tr>
+                        <tr><td>#187</td><td>Stone Gallery<small>Travertine, honed × 64 sq ft</small></td><td>10 Oct</td><td class="r">₹49,920</td><td><span class="status" style="--c:var(--terracotta)">Ordered</span></td></tr>
+                        <tr><td>#188</td><td>Philips Lighting<small>COB downlights × 28</small></td><td>12 Oct</td><td class="r">₹47,600</td><td><span class="status" style="--c:var(--terracotta)">Ordered</span></td></tr>
+                      </tbody>
+                    </table>
+                    <div class="alert"><svg class="ico"><use href="#i-alert"/></svg><span><b>Low stock:</b> 18 mm BWP ply, 6 sheets left at the Indiranagar store</span><span class="pill">Reorder</span></div>
+                  </div></div>
+              </div>
+<div class="spane">
+                <div class="scr"><div class="scr-top"><h6>Site log · Sat 17 Oct</h6><span class="crumb">/ Kapoor Residence</span><span class="sp"></span><span class="pill"><svg class="ico"><use href="#i-cam"/></svg>12 photos</span><span class="pill dk">Shared with client</span></div>
+                  <div class="scr-body"><div class="site">
+                    <div>
+                      <div class="photos"><i style="background-image:url(https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=70&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=300&q=60&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=300&q=60&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=300&q=60&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=300&q=60&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1600494603989-9650cf6ddd3d?w=300&q=60&auto=format&fit=crop)"></i></div>
+                      <div class="prog2" style="margin-top:14px"><div><span>False ceiling</span><b>80%</b></div><div class="track" style="--c:var(--teal)"><i style="width:80%"></i></div><div><span>Electrical &amp; conduits</span><b>100%</b></div><div class="track" style="--c:var(--teal)"><i style="width:100%"></i></div><div><span>Carpentry</span><b>35%</b></div><div class="track" style="--c:var(--saffron)"><i style="width:35%"></i></div></div>
+                    </div>
+                    <div>
+                      <div class="issue" style="--c:var(--brick)"><span class="dot"></span><span><b>Shift 2 switch points, master bed</b><small>Rohit K. · due Mon</small></span><span class="status" style="--c:var(--brick)">Open</span></div>
+                      <div class="issue" style="--c:#B57A00"><span class="dot"></span><span><b>Kitchen tiles short by 2 boxes</b><small>Farah S. · PO raised</small></span><span class="status" style="--c:#B57A00">In progress</span></div>
+                      <div class="issue" style="--c:var(--teal)"><span class="dot"></span><span><b>Window frame sealant</b><small>Vendor · fixed today</small></span><span class="status" style="--c:var(--teal)">Closed</span></div>
+                      <div class="issue" style="--c:var(--ink);margin-top:14px"><span class="dot"></span><span><b>Crew on site today</b><small>2 carpenters, 1 electrician, 3 painters</small></span><span class="status" style="--c:var(--ink)">6 present</span></div>
+                    </div>
+                  </div></div></div>
+              </div>
+<div class="spane">
+                <div class="scr"><div class="scr-top"><h6>Payment milestones</h6><span class="crumb">/ Kapoor Residence · ₹18,42,600</span><span class="sp"></span><span class="pill">GST invoice ready</span><span class="pill dk">Mark handed over</span></div>
+                  <div class="scr-body"><div class="inv">
+                    <div class="miles">
+                      <div class="mile done"><span class="pc">10%</span><span><b>Booking advance</b><small>Paid 13 Sep · receipt sent</small></span><span class="amt">₹1,84,260<small>Received</small></span></div>
+                      <div class="mile done"><span class="pc">40%</span><span><b>Design &amp; quote sign-off</b><small>Paid 25 Sep · receipt sent</small></span><span class="amt">₹7,37,040<small>Received</small></span></div>
+                      <div class="mile done"><span class="pc">40%</span><span><b>Materials on site</b><small>Paid 17 Oct · receipt sent</small></span><span class="amt">₹7,37,040<small>Received</small></span></div>
+                      <div class="mile due"><span class="pc">10%</span><span><b>Handover</b><small>Due today · invoice sent on WhatsApp</small></span><span class="amt">₹1,84,260<small>Due today</small></span></div>
+                    </div>
+                    <div class="wa">
+                      <div class="h"><i><svg class="ico"><use href="#i-chat"/></svg></i>Mrs. Kapoor · WhatsApp</div>
+                      <div class="m">Your home is ready! We'll see you at 11 AM for the handover. The final milestone invoice (₹1,84,260) is attached.<span class="paybtn">View invoice &amp; pay</span><time>Sent by zygn · 09:00</time></div>
+                      <div class="m in">Can't wait! See you at 11. Thank you, team.<time>09:12</time></div>
+                    </div>
+                  </div></div></div>
+              </div></div></div>
+          </div>
+          <div class="capt" id="capt" aria-live="polite">zygn answers a new WhatsApp enquiry, books the site visit and creates the lead.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONNECT -->
+<section class="sec" aria-labelledby="con-h">
+  <div class="wrap">
+    <span class="label">Connect</span>
+    <div class="rowhead">
+      <div class="head" style="margin:0">
+        <h2 class="h2" id="con-h">Meet clients where they already are.<br><span class="g">zygn keeps the record.</span></h2>
+        <p class="sub">Clients message on WhatsApp, supervisors live on their phones and partners ask questions in Claude. zygn ties every one of those moments to the right project.</p>
+      </div>
+      <div class="arrows"><button type="button" data-dir="-1" data-track="con-track" aria-label="Previous"><svg class="ico"><use href="#i-left"/></svg></button><button type="button" data-dir="1" data-track="con-track" aria-label="Next"><svg class="ico"><use href="#i-arrow"/></svg></button></div>
+    </div>
+    <div class="ctrack" id="con-track">
+      <article class="pcard">
+        <div class="pc-art"><i class="bgp" style="background-image:url(https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=900&q=70&auto=format&fit=crop)"></i>
+          <div class="phn"><div class="phn-in">
+            <div class="phn-bar"><span class="av"><svg><use href="#logo"/></svg></span><span><b>Studio Kaavya</b><small>Business account</small></span></div>
+            <div class="phn-chat">
+              <div class="bb">Hi! We just bought a 3BHK in Hebbal. Do you do full interiors?<time>19:02</time></div>
+              <div class="bb o">Congratulations! Yes, we do. When suits you for a site visit?<div class="sl"><span>Sat · 11 AM</span><span>Sun · 4 PM</span></div><time>19:02</time></div>
+              <div class="bb">Saturday works<time>19:04</time></div>
+              <div class="sysp"><i></i>Lead created · visit booked</div>
+            </div>
+          </div></div>
+        </div>
+        <p><b>Reply on WhatsApp, automatically.</b> New enquiries get an instant answer, a site-visit slot and a place in your pipeline.</p>
+      </article>
+      <article class="pcard">
+        <div class="pc-art"><i class="bgp" style="background-image:url(https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=900&q=70&auto=format&fit=crop)"></i>
+          <div class="askp">
+            <div class="q">Which projects are over budget this month?</div>
+            <div class="done"><svg class="ico"><use href="#i-check"/></svg>zygn · checked BOQs and expenses</div>
+            <div class="rw"><b>Café Nilgiri</b><em>+₹1.8L · 7.5%</em></div>
+            <div class="rw"><b>Mehta Residence</b><em>+₹62K · 1.6%</em></div>
+            <div style="color:var(--body);font-size:13px;line-height:1.45"><b style="color:var(--ink);font-weight:560">Lighting caused most of it.</b> Two fixture upgrades at Café Nilgiri were not in BOQ v4.</div>
+            <div class="acts"><span>Draft a change order</span><span>Tell the client</span></div>
+          </div>
+        </div>
+        <p><b>Ask your studio anything.</b> Connect zygn to Claude over MCP and get answers from live projects, budgets and dues.</p>
+      </article>
+      <article class="pcard">
+        <div class="pc-art"><i class="bgp" style="background-image:url(https://images.unsplash.com/photo-1617806118233-18e1de247200?w=900&q=70&auto=format&fit=crop)"></i>
+          <div class="orbit">
+            <span class="core"><svg><use href="#logo"/></svg></span>
+            <span class="rp" style="left:8%;top:14%"><i style="background:var(--terracotta)">AR</i>Designer <small>· renders</small></span>
+            <span class="rp" style="right:7%;top:24%"><i style="background:var(--teal)">RK</i>Supervisor <small>· site</small></span>
+            <span class="rp" style="left:6%;top:58%"><i style="background:var(--ochre)">CP</i>Vendor <small>· POs</small></span>
+            <span class="rp" style="right:9%;top:66%"><i style="background:#6B6157">NK</i>Client <small>· approvals</small></span>
+            <span class="rp" style="left:30%;bottom:8%"><i style="background:var(--brick)">VS</i>Accounts <small>· invoices</small></span>
+          </div>
+        </div>
+        <p><b>Everyone sees their part.</b> Designers, supervisors, vendors and clients each get the right view, without seeing everything.</p>
+      </article>
+      <article class="pcard">
+        <div class="pc-art"><i class="bgp" style="background-image:url(https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=900&q=70&auto=format&fit=crop)"></i>
+          <div class="sitep"><div class="in">
+            <div class="tp"><b>Iyer Villa</b><small>Site log · today</small></div>
+            <div class="ph" style="background-image:url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=70&auto=format&fit=crop)"></div>
+            <div class="ck"><i><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i>Ceiling grid</div>
+            <div class="ck"><i><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i>Conduits laid</div>
+            <div class="ck"><i class="o"></i>Kitchen tiling</div>
+            <div class="btnc">Send today's report</div>
+          </div></div>
+        </div>
+        <p><b>Your site, in your pocket.</b> Supervisors log photos, progress and issues from the Android and iOS app.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- FREE TOOLS -->
+<section class="sec" id="tools" style="padding-top:0" aria-labelledby="tools-h">
+  <div class="wrap">
+    <div class="head center">
+      <h2 class="h2" id="tools-h">Try zygn before you sign up.<br><span class="g">Free tools, no account needed.</span></h2>
+      <p class="sub">The same engine studios run every day. Make a quote, a cutting list or a timeline, and create an account only when you want to save it.</p>
+    </div>
+    <div class="toolframe rv"><div class="boq" data-boq>
+      <div class="boq-ctrl">
+        <div class="top"><span class="live">Live</span><span class="nosign">No signup needed</span></div>
+        <div>
+          <h3 class="h3">BOQ estimator</h3>
+        </div>
+        <p>Pick a room, set the carpet area and choose a finish. You get a line-item BOQ with GST in seconds.</p>
+        <div class="fld"><span>Room</span>
+          <div class="segm b-room" role="group" aria-label="Room">
+            <button type="button" aria-pressed="true" data-v="living">Living</button>
+            <button type="button" aria-pressed="false" data-v="kitchen">Kitchen</button>
+            <button type="button" aria-pressed="false" data-v="bedroom">Bedroom</button>
+            <button type="button" aria-pressed="false" data-v="2bhk">Full 2BHK</button>
+          </div>
+        </div>
+        <div class="fld light-range"><span><label for="b-area-2">Carpet area</label><output class="b-area-o">280 sq ft</output></span><input id="b-area-2" class="b-area" type="range" min="150" max="600" step="10" value="280"></div>
+        <div class="fld"><span>Finish</span>
+          <div class="finishes b-fin" role="group" aria-label="Finish">
+            <button type="button" aria-pressed="false" data-v="0"><i class="m-linen"></i><b>Essential</b><small>Laminate, gypsum</small></button>
+            <button type="button" aria-pressed="true" data-v="1"><i class="m-oak"></i><b>Premium</b><small>Veneer, cove light</small></button>
+            <button type="button" aria-pressed="false" data-v="2"><i class="m-brass"></i><b>Luxe</b><small>Lacquer, brass, stone</small></button>
+          </div>
+        </div>
+        <div class="act">
+          <a class="btn btn-red" href="#start">Save &amp; send to client · free<svg class="ico"><use href="#i-arrow"/></svg></a>
+          <small>Saving creates your free zygn workspace. Every rate stays editable.</small>
+        </div>
+      </div>
+      <div class="boq-doc">
+        <div class="sheet" aria-live="polite">
+          <div class="sheet-h">
+            <span class="brand"><svg><use href="#logo"/></svg>zygn</span>
+            <div class="ref">Estimate<br><b class="b-ref">EST-2611-0281</b><br>28 Nov 2026</div>
+          </div>
+          <div class="sheet-meta">
+            <div><small>Room</small><span class="b-m-room">Living room</span></div>
+            <div><small>Area</small><span class="b-m-area">280 sq ft</span></div>
+            <div><small>Finish</small><span class="b-m-fin">Premium</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead>
+            <tbody class="b-rows"></tbody>
+            <tfoot>
+              <tr><td>Subtotal</td><td></td><td class="r b-sub">₹0</td></tr>
+              <tr><td>GST @ 18%</td><td></td><td class="r b-gst">₹0</td></tr>
+              <tr class="gt"><td>Estimated total</td><td></td><td class="r b-tot">₹0</td></tr>
+            </tfoot>
+          </table>
+          <div class="sheet-foot"><span>Indicative Bengaluru rates, Nov 2026. Range ±10%.</span><span>Page 1 of 1</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="tools">
+      <a class="tool rv" href="#start">
+        <div class="art"><i class="tbg" style="background-image:url(https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=700&q=75&auto=format&fit=crop)"></i><span class="free">Free · No signup</span>
+          <div class="fx">
+            <div class="fx-h"><b><svg><use href="#logo"/></svg>Studio Kaavya</b><span>Quote Q-0412</span></div>
+            <div class="fx-r"><span>Living room</span><b>₹3,24,772</b></div>
+            <div class="fx-r"><span>Kitchen</span><b>₹7,60,370</b></div>
+            <div class="fx-r"><span>Master bedroom</span><b>₹4,76,383</b></div>
+            <div class="fx-r tot"><span>Total with 18% GST</span><span>₹18,42,600</span></div>
+            <div class="fx-btn">Approve quote</div>
+          </div>
+        </div>
+        <div class="tx"><b>Quotation maker</b><p>Turn any BOQ into a branded, client-ready quote with payment milestones.</p><span class="link">Make a quote<svg class="ico"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="tool rv" href="#start">
+        <div class="art"><i class="tbg" style="background-image:url(https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?w=700&q=75&auto=format&fit=crop)"></i><span class="free">Free · No signup</span>
+          <div class="fx">
+            <div class="fx-h"><b>Sheet 3 of 12</b><span>2440 × 1220 mm</span></div>
+            <svg class="cut" viewBox="0 0 244 122" font-family="Inter, sans-serif" font-size="5.6" fill="#45413C">
+              <rect x=".5" y=".5" width="243" height="121" rx="1.5" fill="#F4EEE4" stroke="#CFC6B8"/>
+              <rect x="3" y="3" width="56" height="116" rx="1" fill="#E3EEEB" stroke="#3D7F72" stroke-width=".7"/>
+              <text x="31" y="61" text-anchor="middle" transform="rotate(-90 31 61)">Side · 2100 × 560</text>
+              <rect x="62" y="3" width="56" height="116" rx="1" fill="#E3EEEB" stroke="#3D7F72" stroke-width=".7"/>
+              <text x="90" y="61" text-anchor="middle" transform="rotate(-90 90 61)">Side · 2100 × 560</text>
+              <rect x="121" y="3" width="120" height="58" rx="1" fill="#F8E4DC" stroke="#D34A22" stroke-width=".7"/>
+              <text x="181" y="34" text-anchor="middle">Shutter · 1180 × 560</text>
+              <rect x="121" y="64" width="58" height="55" rx="1" fill="#FFF3D6" stroke="#C78A00" stroke-width=".7"/>
+              <text x="150" y="93" text-anchor="middle">Shelf</text>
+              <rect x="182" y="64" width="59" height="36" rx="1" fill="#FFF3D6" stroke="#C78A00" stroke-width=".7"/>
+              <text x="211.5" y="84" text-anchor="middle">Shelf</text>
+              <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3" stroke="#CFC6B8" stroke-width=".8"/></pattern>
+              <rect x="182" y="103" width="59" height="16" rx="1" fill="url(#hatch)"/>
+            </svg>
+            <div class="meta"><span>5 panels · 3 mm kerf</span><b>Wastage 6.4%</b></div>
+          </div>
+        </div>
+        <div class="tx"><b>Cutting list optimiser</b><p>Lay out panels on 8×4 sheets and see the wastage before you order ply.</p><span class="link">Plan a cut<svg class="ico"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="tool rv" href="#start">
+        <div class="art"><i class="tbg" style="background-image:url(https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?w=700&q=75&auto=format&fit=crop)"></i><span class="free">Free · No signup</span>
+          <div class="fx">
+            <div class="fx-h"><b>3BHK fit-out</b><span>12 weeks</span></div>
+            <div class="wk">
+              <div class="wk-h"><span></span><span>W1</span><span>W3</span><span>W5</span><span>W7</span><span>W9</span><span>W11</span></div>
+              <div class="wk-r"><span>Civil</span><i style="grid-column:2/4;--c:var(--brick)"></i></div>
+              <div class="wk-r"><span>Ceiling</span><i style="grid-column:3/5;--c:var(--teal)"></i></div>
+              <div class="wk-r"><span>Carpentry</span><i style="grid-column:4/7;--c:var(--terracotta)"></i></div>
+              <div class="wk-r"><span>Finishes</span><i style="grid-column:6/8;--c:var(--saffron)"></i></div>
+              <div class="wk-r"><span>Handover</span><i style="grid-column:7/8;--c:var(--ink)"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="tx"><b>Project timeline</b><p>Generate a Gantt chart for a 2BHK or 3BHK fit-out in one click.</p><span class="link">Build a timeline<svg class="ico"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="tool rv" href="#start">
+        <div class="art"><i class="tbg" style="background-image:url(https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700&q=75&auto=format&fit=crop)"></i><span class="free">Free · No signup</span>
+          <div class="fx">
+            <div class="fx-h"><b>Site report · Sat 28 Nov</b><span>Iyer Villa</span></div>
+            <div class="fx-thumbs"><i style="background-image:url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=200&q=60&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=200&q=60&auto=format&fit=crop)"></i><i style="background-image:url(https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=200&q=60&auto=format&fit=crop)"></i></div>
+            <div class="fx-ck"><i><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i>False ceiling framing</div>
+            <div class="fx-ck"><i><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></i>Conduits and switch boxes</div>
+            <div class="fx-ck"><i class="o"></i>Kitchen tiling, starts Monday</div>
+          </div>
+        </div>
+        <div class="tx"><b>Daily site report</b><p>A site report your client will actually read, shared as a simple link.</p><span class="link">Create a report<svg class="ico"><use href="#i-arrow"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COST BAND -->
+<section class="sec band" id="cost" aria-labelledby="cost-h">
+  <div class="wrap">
+    <span class="label">Measure</span>
+    <div class="cost">
+      <div>
+        <h2 class="h2" id="cost-h">Chasing updates has a price.<br><span class="g">Put a number on yours.</span></h2>
+        <div class="sliders">
+          <div class="rng"><label for="c-team">People in your studio <output id="o-team">8</output></label><input id="c-team" type="range" min="1" max="40" step="1" value="8"></div>
+          <div class="rng"><label for="c-hrs">Hours a day each spends chasing updates <output id="o-hrs">1.5 h</output></label><input id="c-hrs" type="range" min="0.5" max="4" step="0.5" value="1.5"></div>
+          <div class="rng"><label for="c-rate">Average cost of an hour of their time <output id="o-rate">₹500</output></label><input id="c-rate" type="range" min="200" max="1500" step="50" value="500"></div>
+        </div>
+      </div>
+      <div class="nums" aria-live="polite">
+        <div class="num"><small>Hours spent chasing every month</small><b id="r-hours">312</b><p>That's <span id="r-days">39 working days</span>, based on 26 working days a month.</p></div>
+        <div class="num"><small>Paid time lost every month</small><b id="r-cost">₹1,56,000</b></div>
+        <div class="num"><small>If zygn gives back even half</small><b class="sf" id="r-save">₹78,000</b></div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="feat"><b>One version of every BOQ</b><span>Clients see what changed and approve the latest.</span></div>
+      <div class="feat"><b>Approvals with a timestamp</b><span>No more scrolling for "which laminate was final".</span></div>
+      <div class="feat"><b>Payments on milestones</b><span>Invoices and reminders go out on WhatsApp.</span></div>
+      <div class="feat"><b>Site logs from the app</b><span>Photos, progress and issues, every evening.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="sec" id="modules" aria-labelledby="mod-h">
+  <div class="wrap">
+    <div class="pyr rv">
+      <div class="row">
+        <a class="mod" href="#"><i class="appi" style="--c:var(--teal)"><svg class="ico"><use href="#i-funnel"/></svg></i><span class="tip">Sales</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:#2B2B2B"><svg class="ico"><use href="#i-chat"/></svg></i><span class="tip">Conversation</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:var(--terracotta)"><svg class="ico"><use href="#i-layers"/></svg></i><span class="tip">Design Flow</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:var(--ochre)"><svg class="ico"><use href="#i-file"/></svg></i><span class="tip">BOQ &amp; quotes</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:var(--brick)"><svg class="ico"><use href="#i-box"/></svg></i><span class="tip">Procurement</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:var(--clay)"><svg class="ico"><use href="#i-boxes"/></svg></i><span class="tip">Stock Inventory</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:var(--teal-deep)"><svg class="ico"><use href="#i-hat"/></svg></i><span class="tip">Onsite Operations</span></a>
+      </div>
+      <div class="row">
+        <a class="mod" href="#"><i class="appi" style="--c:#7A4A3A"><svg class="ico"><use href="#i-cog"/></svg></i><span class="tip">Production</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:#2B2B2B"><svg class="ico"><use href="#i-rupee"/></svg></i><span class="tip">Accounts</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:var(--saffron)"><svg class="ico" style="color:#3a2700"><use href="#i-cal"/></svg></i><span class="tip">Calendar</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:var(--teal)"><svg class="ico"><use href="#i-task"/></svg></i><span class="tip">Task</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:var(--terracotta)"><svg class="ico"><use href="#i-alert"/></svg></i><span class="tip">Issue Log</span></a>
+      </div>
+      <div class="row">
+        <a class="mod" href="#"><i class="appi" style="--c:var(--clay)"><svg class="ico"><use href="#i-note"/></svg></i><span class="tip">Notes</span></a>
+        <a class="mod" href="#"><i class="appi" style="--c:var(--brick)"><svg class="ico"><use href="#i-badge"/></svg></i><span class="tip">Human Resources</span></a>
+      </div>
+      <div class="row">
+        <a class="mod" href="#"><i class="appi" style="--c:var(--ink)"><svg class="ico"><use href="#i-spark"/></svg></i><span class="tip">MCP Connector</span></a>
+      </div>
+    </div>
+    <div class="head center" style="margin-bottom:0">
+      <h2 class="h2" id="mod-h">Fifteen modules,<br>one studio</h2>
+      <p class="sub">Start with the ones you need, from Sales and BOQs to Production and HR. Switch on the rest when your studio grows.</p>
+      <a class="btn btn-soft" href="#">See every module</a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="sec final" id="start" aria-labelledby="fin-h">
+  <div class="wrap">
+    <h2 class="h2" id="fin-h">Your next project starts here</h2>
+    <form class="signup" onsubmit="event.preventDefault()">
+      <label for="final-email" class="sr">Work email</label>
+      <input id="final-email" type="email" placeholder="Your work email" autocomplete="email">
+      <button class="btn btn-red" type="submit">Start free</button>
+    </form>
+    <div class="chips">
+      <a class="chipb" href="#"><i style="background:var(--teal)"><svg class="ico"><use href="#i-home"/></svg></i>Explore a live studio</a>
+      <a class="chipb" href="#tools"><i style="background:var(--ochre)"><svg class="ico"><use href="#i-file"/></svg></i>Try the BOQ estimator</a>
+      <a class="chipb" href="#"><i style="background:var(--terracotta)"><svg class="ico"><use href="#i-cal"/></svg></i>Book a demo</a>
+    </div>
+    <div class="ways">
+      <div class="way"><small>Tonight · 2 minutes</small><b>Look around a live studio</b><span>A sample studio with real projects, BOQs and site logs. No signup.</span><a class="link" href="#">Open the live studio<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+      <div class="way"><small>This week · 14 days free</small><b>Run one real project</b><span>Bring in one live project and invite two teammates. No credit card.</span><a class="link" href="#">Start free<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+      <div class="way"><small>When the team is ready</small><b>Roll out with a specialist</b><span>We map your stages, import your rate library and set up your team.</span><a class="link" href="#">Book a demo<svg class="ico"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h6>Product</h6><ul><li><a href="#demo">How it works</a></li><li><a href="#modules">Modules</a></li><li><a href="#">Mobile app</a></li><li><a href="#">MCP Connector</a></li><li><a href="#start">Pricing</a></li></ul></div>
+      <div><h6>Solutions</h6><ul><li><a href="#">Interior Design ERP</a></li><li><a href="#">BOQ Software</a></li><li><a href="#">Interior Project Management</a></li><li><a href="#">Gantt Chart Software</a></li><li><a href="#">Cutting List Software</a></li><li><a href="#">Sales &amp; Lead Management</a></li><li><a href="#">Procurement &amp; Inventory</a></li><li><a href="#">Accounting &amp; Finance</a></li></ul></div>
+      <div><h6>Free tools</h6><ul><li><a href="#tools">BOQ estimator</a></li><li><a href="#tools">Quotation maker</a></li><li><a href="#tools">Cutting list optimiser</a></li><li><a href="#tools">Project timeline</a></li><li><a href="#tools">Daily site report</a></li><li><a href="#cost">Studio cost calculator</a></li></ul></div>
+      <div><h6>Company</h6><ul><li><a href="#">About us</a></li><li><a href="#">Insights</a></li><li><a href="#">Research</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of use</a></li></ul></div>
+      <div><h6>Contact</h6><address>PTG Technologies Pvt Ltd<br>#35/24, PTG Complex, 11th Main, 5th Block, Jayanagar, Bengaluru 560041</address><ul style="margin-top:14px"><li>support@zygn.in</li><li>+91 90084 43672</li></ul></div>
+    </div>
+    <div class="foot-bot">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>zygn</a>
+      <div class="r"><span>Building the future of interior design</span><span>© 2026 PTG Technologies Pvt Ltd</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* scale fixed-size compositions to their container */
+function fitAll(){qa('.fit').forEach(box=>{const w=+box.dataset.w,h=+box.dataset.h,mx=+(box.dataset.max||1),fi=box.firstElementChild;let s=Math.min(mx,box.clientWidth/w); if(box.dataset.fith) s=Math.max(.3,Math.min(s,(innerHeight-+box.dataset.fith)/h));fi.style.width=w+'px';fi.style.transform=`scale(${s})`;fi.style.left=Math.max(0,(box.clientWidth-w*s)/2)+'px';box.style.height=(h*s)+'px';});}
+addEventListener('resize',fitAll);
+
+
+/* range fill */
+function paint(r){const p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--p',p+'%');}
+
+/* ---- cost calculator ---- */
+const cT=q('#c-team'),cH=q('#c-hrs'),cR=q('#c-rate');
+function calc(){
+  [cT,cH,cR].forEach(paint);
+  const t=+cT.value,h=+cH.value,r=+cR.value;
+  const hours=Math.round(t*h*26), cost=hours*r, days=Math.round(hours/8);
+  q('#o-team').textContent=t; q('#o-hrs').textContent=(h%1?h.toFixed(1):h)+' h'; q('#o-rate').textContent=inr(r);
+  q('#r-hours').textContent=hours.toLocaleString('en-IN');
+  q('#r-days').textContent=days+' working day'+(days===1?'':'s');
+  q('#r-cost').textContent=inr(cost); q('#r-save').textContent=inr(cost/2);
+}
+[cT,cH,cR].forEach(i=>i.addEventListener('input',calc)); calc();
+
+
+/* ---- BOQ estimator (indicative rates, ₹) ---- */
+const ROOMS={
+  living:{name:'Living room',min:150,max:600,def:280,items:A=>[
+    ['False ceiling','Gypsum, with cove',A*0.8,'sq ft',[95,145,220]],
+    ['TV & console unit','Carcass + shutters',1,'unit',[45000,92000,165000]],
+    ['Wall painting','Putty, primer, 2 coats',A*3.2,'sq ft',[28,42,68]],
+    ['Flooring','Vitrified / engineered wood / marble',A,'sq ft',[110,240,460]],
+    ['Electrical points','Wiring & modular switches',Math.round(A/18),'pts',[1200,1600,2400]],
+    ['Lighting','Downlights & profile lights',Math.round(A/25),'nos',[1800,3500,7500]],
+    ['Curtains & blinds','Fabric + tracks',A*0.35,'sq ft',[180,320,620]]]},
+  kitchen:{name:'Kitchen',min:60,max:220,def:110,items:A=>[
+    ['Modular kitchen','Base + wall units',Math.max(8,Math.round(A/7)),'rft',[9500,15500,24000]],
+    ['Countertop','Granite / quartz / Italian',Math.max(8,Math.round(A/7)),'rft',[1800,3800,7200]],
+    ['Backsplash','Tiles / glass / stone',A*0.5,'sq ft',[220,380,720]],
+    ['Tall unit & pantry','With hardware',1,'unit',[38000,62000,98000]],
+    ['Hardware & accessories','Hinges, channels, baskets',1,'set',[18000,36000,72000]],
+    ['Electrical points','Appliance & lighting',Math.round(A/9),'pts',[1200,1600,2400]],
+    ['False ceiling','Moisture-resistant gypsum',A*0.9,'sq ft',[110,160,230]]]},
+  bedroom:{name:'Master bedroom',min:120,max:350,def:180,items:A=>[
+    ['Wardrobe','Sliding / hinged shutters',Math.round(A*0.36),'sq ft',[1450,2250,3400]],
+    ['Bed with storage','Hydraulic, upholstered',1,'unit',[38000,68000,125000]],
+    ['Side tables & dresser','Matching finish',1,'set',[22000,42000,85000]],
+    ['False ceiling','Gypsum, with cove',A*0.8,'sq ft',[95,145,220]],
+    ['Wall panelling','Behind the bed',Math.round(A*0.25),'sq ft',[320,520,950]],
+    ['Wall painting','Putty, primer, 2 coats',A*3.2,'sq ft',[28,42,68]],
+    ['Electrical points','Wiring & modular switches',Math.round(A/16),'pts',[1200,1600,2400]]]},
+  '2bhk':{name:'Full 2BHK',min:650,max:1400,def:950,items:A=>[
+    ['Modular kitchen','Base + wall + tall units',Math.round(A/70),'rft',[9500,15500,24000]],
+    ['Wardrobes × 2','Bedrooms',Math.round(A*0.11),'sq ft',[1450,2250,3400]],
+    ['TV unit & crockery','Living & dining',1,'set',[65000,125000,240000]],
+    ['False ceiling','Living, dining, bedrooms',A*0.55,'sq ft',[95,145,220]],
+    ['Wall painting','Whole home',A*3,'sq ft',[28,42,68]],
+    ['Beds with storage × 2','Upholstered',2,'units',[38000,68000,125000]],
+    ['Electrical & lighting','Points + fixtures',Math.round(A/14),'pts',[1900,3000,5200]],
+    ['Bathroom vanities × 2','With mirror',2,'units',[18000,34000,68000]]]}
+};
+const FIN=['Essential','Premium','Luxe'];
+/* one component, two instances: inside the iMac window, and the standalone one shown on phones */
+function BOQ(root){
+  const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
+  let room='living', fin=1; const area=$('.b-area');
+  function render(){
+    paint(area);
+    const R=ROOMS[room], A=+area.value, aTxt=A.toLocaleString('en-IN')+' sq ft';
+    $('.b-area-o').textContent=aTxt; $('.b-m-room').textContent=R.name; $('.b-m-area').textContent=aTxt; $('.b-m-fin').textContent=FIN[fin];
+    $('.b-ref').textContent='EST-2611-'+String(A).padStart(4,'0');
+    let sub=0, html='';
+    R.items(A).forEach(([n,spec,qq,u,rates],i)=>{
+      const qty=Math.max(1,Math.round(qq)), amt=qty*rates[fin]; sub+=amt;
+      html+=`<tr style="animation-delay:${i*35}ms"><td>${n}<small>${spec}</small></td><td class="r q">${qty.toLocaleString('en-IN')} ${u}</td><td class="r">${inr(amt)}</td></tr>`;
+    });
+    $('.b-rows').innerHTML=html;
+    $('.b-sub').textContent=inr(sub); $('.b-gst').textContent=inr(sub*.18); $('.b-tot').textContent=inr(sub*1.18);
+  }
+  $$('.b-room button').forEach(b=>b.addEventListener('click',()=>{
+    $$('.b-room button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    room=b.dataset.v; const R=ROOMS[room]; area.min=R.min; area.max=R.max; area.step=room==='2bhk'?25:10; area.value=R.def; render();
+  }));
+  $$('.b-fin button').forEach(b=>b.addEventListener('click',()=>{ $$('.b-fin button').forEach(x=>x.setAttribute('aria-pressed',x===b)); fin=+b.dataset.v; render(); }));
+  area.addEventListener('input',render); render();
+}
+qa('[data-boq]').forEach(BOQ);
+
+/* =========================================================
+   Hero sequence: zoom into the app, zoom out of an iMac,
+   the BOQ icon launches the live estimator inside it.
+   ========================================================= */
+const SW=1120, SH=720, B=16, BW=1152, BH=796, RW=1402, RH=956;
+const seq=q('#seq'), heroBlock=q('.hero-block'), photo=q('.hb-photo'), hbDim=q('.hb-dim'), copy=q('.hero-copy'),
+      light=q('.seq-light'), opHead=q('.op-head'), headA=q('.head-a'), headB=q('.head-b'),
+      rigBox=q('#rigBox'), rig=q('#rig'), screen=q('#screen'), lDash=q('#lDash'), lOs=q('#lOs'), lBoq=q('#lBoq'),
+      cursor=q('#cur'), boqApp=q('#boqApp'), phone=q('#phone');
+const mqSeq=matchMedia('(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
+const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eOut=t=>1-Math.pow(1-t,3), eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+/* One internal timeline p (0..0.82). It is never scrubbed by the scrollbar:
+   each scroll gesture plays it from one resting screen to the next.
+     p=0    hero, dashboard peeking
+     p=.60  iMac home screen (camera passes once through a full-bleed frame on the way)
+     p=.82  BOQ window open and playable                                           */
+const STOPS=[0,.6,.82], DUR=[1500,1150];
+const T={cam:[.02,.56], copy:[0,.16], swap:[.2,.3], headA:[.44,.56,.64,.69], phone:[.42,.58], cur:[.6,.67], press:[.665,.69], launch:[.69,.8], headB:[.74,.82], live:.81};
+let seqMode=null, M={}, P=0, state=0, anim=null;
+
+function offsetIn(el,root){let x=0,y=0;while(el&&el!==root){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent;}return{x,y};}
+function measureSeq(){
+  const vw=innerWidth, vh=innerHeight;
+  const ic=boqApp.querySelector('.appi'), o=offsetIn(ic,screen);
+  M={vw,vh, copyBottom:copy.offsetTop+copy.offsetHeight, headBottom:opHead.offsetTop+opHead.offsetHeight,
+     icon:{x:o.x,y:o.y,w:ic.offsetWidth,h:ic.offsetHeight}};
+  /* camera keyframes: put screen point P at viewport point V with scale s */
+  const s0=clamp(vw*.62/SW,.42,.95);
+  M.K0={s:s0, P:[SW/2,0], V:[vw/2, clamp(M.copyBottom+44, vh*.6, vh*.84)]};
+  /* just enough to fill the window (no deep zoom); this is where the frame swaps unseen */
+  M.K1={s:1.04*Math.max(vw/SW,vh/SH), P:[SW/2,SH/2], V:[vw/2,vh/2]};
+  const top=M.headBottom+22, s2=Math.min(1.04, vw*.94/RW, (vh-top-8)/(B+SH+30));
+  M.K2={s:s2, P:[SW/2,SH/2], V:[vw/2-(RW/2-BW/2)*s2, top+(B+SH/2)*s2]};
+  const rigBottom=M.K2.V[1]-(B+SH/2)*s2+RH*s2;
+  seq.style.marginBottom=Math.max(0,Math.ceil(rigBottom-vh+24))+'px';
+  /* scroll positions that stand for each resting screen */
+  M.step=Math.round(vh*.5); M.anchors=[0,M.step,2*M.step];
+}
+function cam(a,b,t){
+  const s=a.s*Math.pow(b.s/a.s,t);
+  const Pp=[lerp(a.P[0],b.P[0],t),lerp(a.P[1],b.P[1],t)], V=[lerp(a.V[0],b.V[0],t),lerp(a.V[1],b.V[1],t)];
+  return {s, tx:V[0]-(B+Pp[0])*s, ty:V[1]-(B+Pp[1])*s};
+}
+function launch(t){
+  if(t<=0){lBoq.style.opacity=0;lBoq.style.transform='';lBoq.style.visibility='hidden';return;}
+  const I=M.icon||{x:0,y:0,w:SW,h:SH}, sc=lerp(I.w/SW,1,t);
+  lBoq.style.visibility='visible';
+  lBoq.style.opacity=clamp(t*4,0,1);
+  lBoq.style.transform=`translate(${lerp(I.x,0,t)}px,${lerp(I.y,0,t)}px) scale(${sc})`;
+  lBoq.style.borderRadius=(lerp(14,0,t)/sc)+'px';
+}
+function seqStatic(){
+  const narrow=innerWidth<900;
+  seq.classList.toggle('narrow',narrow);
+  rig.classList.add('framed');
+  const w=rigBox.clientWidth, s=Math.min(1,w/RW);
+  rig.style.transform=`translate(${(w-RW*s)/2}px,0) scale(${s})`;
+  rigBox.style.height=(RH*s)+'px';
+  screen.style.borderRadius='5px';
+  lDash.style.opacity=0; lDash.style.visibility='hidden';
+  launch(narrow?0:1); screen.classList.toggle('playable',!narrow);
+  cursor.style.opacity=0; phone.style.opacity=1; phone.style.transform='';
+  nav.classList.toggle('over', heroBlock.getBoundingClientRect().bottom>70);
+}
+/* draw one frame of the timeline */
+function draw(p){
+  /* camera: one continuous move hero → full window → iMac */
+  const u=eIO(seg(p,...T.cam));
+  const c=u<.5?cam(M.K0,M.K1,u*2):cam(M.K1,M.K2,(u-.5)*2);
+  rig.style.transform=`translate(${c.tx}px,${c.ty}px) scale(${c.s})`;
+  const framed=u>=.5;
+  rig.classList.toggle('framed',framed);
+  screen.style.borderRadius=((framed?5:14)/c.s)+'px';
+
+  /* hero backdrop */
+  const tin=eOut(Math.min(1,u*2));
+  photo.style.transform=`scale(${1.03+.08*tin})`;
+  hbDim.style.opacity=.45*tin;
+  const fo=seg(p,...T.copy);
+  copy.style.opacity=1-fo; copy.style.transform=`translateY(${-40*fo}px)`;
+  light.style.opacity=framed?1:0;
+  heroBlock.style.visibility=framed?'hidden':'visible';
+  nav.classList.toggle('over',!framed);
+
+  /* dashboard dissolves into the iMac home screen while the window fills up */
+  const sw=eIO(seg(p,...T.swap));
+  lDash.style.opacity=1-sw; lDash.style.visibility=sw>=1?'hidden':'visible';
+  lDash.style.transform=`scale(${1+.04*sw})`; lOs.style.transform=`scale(${1.03-.03*sw})`;
+
+  /* headings */
+  const a1=seg(p,T.headA[0],T.headA[1]), hA=a1*(1-seg(p,T.headA[2],T.headA[3])), hB=seg(p,...T.headB);
+  headA.style.opacity=hA; headA.style.transform=`translateY(${(1-a1)*14}px)`;
+  headB.style.opacity=hB; headB.style.transform=`translateY(${(1-hB)*14}px)`;
+
+  /* phone slides in beside the iMac */
+  const ph=eOut(seg(p,...T.phone));
+  phone.style.opacity=ph; phone.style.transform=`translateX(${(1-ph)*120}px)`;
+
+  /* a pointer moves to the BOQ icon and clicks it */
+  const I=M.icon, cx=I.x+I.w*.55, cy=I.y+I.h*.6, tc=eIO(seg(p,...T.cur));
+  cursor.style.opacity=Math.min(seg(p,T.cur[0]-.005,T.cur[0]+.015),1-seg(p,T.launch[0]+.01,T.launch[0]+.04));
+  cursor.style.transform=`translate(${lerp(SW*.82,cx,tc)}px,${lerp(SH*.92,cy,tc)}px)`;
+  const pressed=p>=T.press[0]&&p<T.press[1];
+  cursor.classList.toggle('press',pressed); boqApp.classList.toggle('press',pressed);
+  boqApp.classList.toggle('hot',tc>.85&&p<T.launch[0]+.03);
+
+  /* the window opens from the icon */
+  launch(eIO(seg(p,...T.launch)));
+  screen.classList.toggle('playable',p>=T.live);
+}
+/* play the timeline to a resting screen */
+function goTo(i,instant){
+  i=clamp(i,0,2); state=i;
+  const to=STOPS[i], from=P;
+  if(anim) cancelAnimationFrame(anim.raf);
+  if(instant||from===to){anim=null;P=to;draw(P);return;}
+  /* duration follows how much of the timeline is covered */
+  let ms=0; for(let k=0;k<2;k++){const a=STOPS[k],b=STOPS[k+1];const ov=Math.max(0,Math.min(b,Math.max(from,to))-Math.max(a,Math.min(from,to)));ms+=DUR[k]*ov/(b-a);}
+  const t0=performance.now();
+  anim={raf:0,end:t0+ms};
+  const tick=now=>{const t=Math.min(1,(now-t0)/ms);P=lerp(from,to,t);draw(P);if(t<1)anim.raf=requestAnimationFrame(tick);else anim=null;};
+  anim.raf=requestAnimationFrame(tick);
+}
+const seqPos=()=>-seq.getBoundingClientRect().top;
+const inSeq=()=>{const y=seqPos();return y>-4&&y<=M.anchors[2]+4;};
+function stateFromScroll(){const y=seqPos();return y<M.step*.5?0:y<M.step*1.5?1:2;}
+function step(dir){
+  const next=state+dir;
+  if(next<0||next>2) return false;
+  goTo(next);
+  scrollTo({top:seq.offsetTop+M.anchors[next],behavior:'instant'});
+  return true;
+}
+/* one gesture = one screen. Trackpad momentum is swallowed while a move plays. */
+let lastWheel=0, lockUntil=0, lastStepAt=-1e9;
+function canScrollInside(el,dy){
+  for(;el&&el!==document.body;el=el.parentElement){
+    if(el.scrollHeight>el.clientHeight+1&&/(auto|scroll)/.test(getComputedStyle(el).overflowY)){
+      if(dy>0&&el.scrollTop+el.clientHeight<el.scrollHeight-1) return true;
+      if(dy<0&&el.scrollTop>0) return true;
+    }
+  }
+  return false;
+}
+function gesture(dy,e){
+  if(seqMode!=='anim'||!inSeq()) return;
+  const dir=dy>0?1:-1, now=performance.now();
+  if((dir>0&&state===2)||(dir<0&&state===0)) return;           /* leaving the sequence: scroll normally */
+  if(e&&canScrollInside(e.target,dy)) return;                     /* e.g. the BOQ sheet scrolling */
+  e&&e.cancelable&&e.preventDefault();
+  if(now<lockUntil) return;
+  lockUntil=now+((state===0||state+dir===0)?DUR[0]:DUR[1])*.9;
+  lastStepAt=now;
+  step(dir);
+}
+addEventListener('wheel',e=>{
+  const now=performance.now(), gap=now-lastWheel; lastWheel=now;
+  if(seqMode!=='anim') return;
+  /* while a move plays, nothing scrolls, in either direction */
+  if(now<lockUntil){e.preventDefault();return;}
+  /* the momentum tail of the gesture that just moved us: ignore it */
+  if(now-lastStepAt<2500&&gap<140&&Math.abs(e.deltaY)<30){e.preventDefault();return;}
+  if(Math.abs(e.deltaY)<2) return;
+  gesture(e.deltaY,e);
+},{passive:false});
+let touchY=null;
+addEventListener('touchstart',e=>{touchY=e.touches[0].clientY;},{passive:true});
+addEventListener('touchmove',e=>{
+  if(touchY===null||seqMode!=='anim'||!inSeq()) return;
+  const dy=touchY-e.touches[0].clientY;
+  const dir=dy>0?1:-1;
+  if((dir>0&&state===2)||(dir<0&&state===0)) return;
+  e.preventDefault();
+  if(Math.abs(dy)>28){gesture(dy,null);touchY=null;}
+},{passive:false});
+addEventListener('touchend',()=>{touchY=null;});
+addEventListener('keydown',e=>{
+  if(/input|textarea|select/i.test(e.target.tagName)||e.target.type==='range') return;
+  const d={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];
+  if(d&&seqMode==='anim'&&inSeq()&&!((d>0&&state===2)||(d<0&&state===0))){e.preventDefault();gesture(d,null);}
+});
+function seqFrame(){
+  const m=mqSeq.matches?'anim':'static';
+  if(m!==seqMode){
+    seqMode=m; seq.classList.toggle('static',m==='static');
+    [photo,copy,hbDim,light,rig,rigBox,lDash,lOs,lBoq,cursor,phone,headA,headB,heroBlock,screen].forEach(el=>el.removeAttribute('style'));
+    seq.style.marginBottom=''; measureSeq();
+    if(m==='anim') goTo(stateFromScroll(),true);
+  }
+  if(m==='static'){seqStatic();return;}
+  /* scrollbar drags, anchor links, or arriving from below: settle on the matching screen */
+  const want=stateFromScroll();
+  if(!anim&&want!==state) goTo(want);
+  if(!anim) draw(P);
+}
+const nav=q('#nav');
+let seqTick=false;
+function onSeqScroll(){ if(!seqTick){seqTick=true;requestAnimationFrame(()=>{seqFrame();nav.classList.toggle('scrolled',scrollY>8);seqTick=false;});} }
+addEventListener('scroll',onSeqScroll,{passive:true});
+addEventListener('resize',()=>{measureSeq();if(seqMode==='anim')goTo(state,true);seqFrame();});
+mqSeq.addEventListener?.('change',seqFrame);
+
+
+
+/* demo: pinned, stages advance with scroll */
+const demoPin=q('#demo'), demo=q('#demoBox'), steps=qa('.stepb'), panes=qa('.spane'), capt=q('#capt'), stepRow=q('.steps'), demoFit=q('#demo .fit'), demoHead=q('#demo .head');
+const CAPS=['zygn answers a new WhatsApp enquiry, books the site visit and creates the lead.','Clients comment right on the render and approve it, with a timestamp.','BOQ v5 adds up to the rupee, and the client sees exactly what changed.','Purchase orders come straight from the approved BOQ lines.','Site logs, photos and issues arrive from the app every evening.','Milestones are billed on time and paid straight from WhatsApp.'];
+let dCur=-1;
+const demoPinned=()=>!reduce;
+if(!demoPinned()) demoPin.classList.add('static');
+function show(i){
+  if(i===dCur) return; dCur=i;
+  steps.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-selected',k===i);});
+  panes.forEach((p,k)=>p.classList.toggle('on',k===i));
+  capt.classList.add('swap'); setTimeout(()=>{capt.textContent=CAPS[i];capt.classList.remove('swap');},220);
+  if(stepRow.scrollWidth>stepRow.clientWidth) stepRow.scrollTo({left:steps[i].offsetLeft-24,behavior:'smooth'});
+}
+function demoFrame(){
+  if(!demoPinned()){steps.forEach((s,k)=>{s.style.setProperty('--f',k===dCur?1:0);s.classList.remove('done');});return;}
+  const range=demoPin.offsetHeight-innerHeight, p=clamp(-demoPin.getBoundingClientRect().top/range,0,1);
+  const x=p*6, i=Math.min(5,Math.floor(x)), f=i===5&&p>=1?1:x-i;
+  steps.forEach((s,k)=>{s.style.setProperty('--f',k<i?1:k===i?f:0);s.classList.toggle('done',k<i);});
+  show(i);
+}
+function demoMeasure(){
+  if(!demoPinned()){delete demoFit.dataset.fith;return;}
+  const captH=getComputedStyle(capt).position==='absolute'?0:capt.offsetHeight+14;
+  demoFit.dataset.fith=66+demoHead.offsetHeight+30+stepRow.offsetHeight+18+(innerWidth<900?22:56)+captH+40;
+}
+steps.forEach((s,i)=>s.addEventListener('click',()=>{
+  if(!demoPinned()){show(i);demoFrame();return;}
+  const range=demoPin.offsetHeight-innerHeight;
+  scrollTo({top:demoPin.offsetTop+range*(i+.04)/6,behavior:'smooth'});
+}));
+addEventListener('scroll',()=>requestAnimationFrame(demoFrame),{passive:true});
+addEventListener('resize',()=>{demoMeasure();fitAll();demoFrame();});
+show(0); demoMeasure(); demoFrame();
+
+/* carousels */
+qa('.arrows button').forEach(b=>b.addEventListener('click',()=>{const t=q('#'+b.dataset.track);const card=t.firstElementChild;const step=card.getBoundingClientRect().width+16;t.scrollBy({left:+b.dataset.dir*step,behavior:reduce?'auto':'smooth'});}));
+
+fitAll(); measureSeq(); seqFrame();
+document.fonts&&document.fonts.ready.then(()=>{fitAll();measureSeq();seqFrame();});
+addEventListener('load',()=>{measureSeq();seqFrame();});
+})();
+
+</script>
+</body>
+</html>
