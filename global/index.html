@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/global/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>zygn · Design the space</title>
-<link rel="preload" href="desk.webp" as="image">
+<link rel="preload" href="desk.webp" as="image" fetchpriority="high"><link rel="preload" href="hero-scrub.mp4" as="video" type="video/mp4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
 <style>
@@ -721,9 +722,11 @@ function ask(i,q){const a=ANS[i]||[`I searched your projects for “${q}”.`,[[
 document.getElementById('hAsk').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('hAskIn').value.trim();const low=v.toLowerCase();ask(/approv/.test(low)?0:/due|pay|money/.test(low)?1:/issue|site/.test(low)?2:/remind|draft/.test(low)?3:-1,v||'What needs my attention today?');});
 
 
-/* the clip is fetched whole so every seek is local and instant (every frame is a keyframe) */
+/* every frame is a keyframe, so seeking anywhere is instant once that part has streamed in */
 let dur=5.04,ready=false;
-fetch('hero-scrub.mp4').then(r=>r.blob()).then(b=>{vid.src=URL.createObjectURL(b);vid.addEventListener('loadedmetadata',()=>{dur=vid.duration||dur;ready=true;},{once:true});}).catch(()=>{vid.src='hero-scrub.mp4';ready=true;});
+vid.preload='auto';vid.src='hero-scrub.mp4';   /* streams at once: index is at the front of the file, server answers range requests */
+const onMeta=()=>{dur=vid.duration||dur;ready=true;};if(vid.readyState>=1)onMeta();else vid.addEventListener('loadedmetadata',onMeta,{once:true});
+vid.load();
 const blank=document.getElementById('gblank');let wasOn=false,lastP=-1,lastFr=-1;
 const QD=[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[[476.86,379.85],[1239.63,378.32],[1247.16,872.72],[473.85,874.25]]],FPS=24,SHOW_FROM=120;
 const adj=m=>[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]];
