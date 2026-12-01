@@ -726,16 +726,16 @@ document.getElementById('hAsk').addEventListener('submit',e=>{e.preventDefault()
 let dur=5.04,ready=true;
 const cv=document.getElementById('gvid'),cx2=cv.getContext('2d',{alpha:false});
 const small=innerWidth<900||(navigator.hardwareConcurrency||8)<=4,DIR=small?'seq/m/':'seq/d/',NF=121;
-cv.width=small?800:1280;cv.height=Math.round(cv.width*1130/1712);
+cv.width=small?1024:1712;cv.height=Math.round(cv.width*1130/1712);
 const IM=new Array(NF),OK=new Array(NF).fill(false);
-function get(i){if(IM[i])return;const im=new Image();im.decoding='async';im.src=DIR+String(i).padStart(3,'0')+'.jpg';IM[i]=im;im.decode().then(()=>{OK[i]=true;if(Math.abs(i-want)<=4)paint(true);}).catch(()=>{});}
+function get(i){if(IM[i])return;const im=new Image();im.decoding='async';im.src=DIR+String(i).padStart(3,'0')+'.webp';IM[i]=im;im.decode().then(()=>{OK[i]=true;if(Math.abs(i-want)<=4)paint(true);}).catch(()=>{});}
 /* coarse pass first (every 4th frame) so scrubbing works at once, then fill the gaps */
 for(let i=0;i<NF;i+=4)get(i);get(NF-1);setTimeout(()=>{for(let i=0;i<NF;i++)get(i);},300);
 let want=0,shownF=-1;
 /* Safari re-decodes <img> on every draw: keep the frames around the playhead as decoded bitmaps */
 const BM=new Map();
-function warm(c){if(!window.createImageBitmap)return;for(let d=-6;d<=6;d++){const i=c+d;if(i<0||i>=NF||BM.has(i)||!OK[i])continue;BM.set(i,null);createImageBitmap(IM[i]).then(b=>{if(BM.has(i))BM.set(i,b);else b.close&&b.close();}).catch(()=>BM.delete(i));}
-  for(const [k,b] of BM){if(Math.abs(k-c)>10){b&&b.close&&b.close();BM.delete(k);}}}
+function warm(c){if(!window.createImageBitmap)return;for(let d=-3;d<=3;d++){const i=c+d;if(i<0||i>=NF||BM.has(i)||!OK[i])continue;BM.set(i,null);createImageBitmap(IM[i]).then(b=>{if(BM.has(i))BM.set(i,b);else b.close&&b.close();}).catch(()=>BM.delete(i));}
+  for(const [k,b] of BM){if(Math.abs(k-c)>5){b&&b.close&&b.close();BM.delete(k);}}}
 function paint(force){let i=want;if(!OK[i]){let d=1;while(d<NF){if(OK[i-d]){i=i-d;break;}if(OK[i+d]){i=i+d;break;}d++;}if(d>=NF)return;}if(i===shownF&&!force)return;shownF=i;cx2.drawImage(BM.get(i)||IM[i],0,0,cv.width,cv.height);warm(i);if(typeof track==='function')track(shownF/FPS);}
 const blank=document.getElementById('gblank');let wasOn=false,lastP=-1,lastFr=-1,pend=false,running=false;
 const QD=[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[[476.86,379.85],[1239.63,378.32],[1247.16,872.72],[473.85,874.25]]],FPS=24,SHOW_FROM=120;
