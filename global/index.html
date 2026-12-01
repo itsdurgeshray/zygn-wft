@@ -5,7 +5,7 @@
 <base href="/global/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>zygn · Design the space</title>
-<link rel="preload" href="desk-ui.webp" as="image" fetchpriority="high">
+<link rel="preload" href="desk-ui.webp" as="image" fetchpriority="high"><link rel="preload" href="hero-scrub.mp4" as="video" type="video/mp4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
 <style>
@@ -478,7 +478,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);letter-spacin
 
 
 .ghero{height:340vh}
-.gwrap{position:absolute;left:0;top:0;width:1712px;height:1130px;transform-origin:0 0;will-change:transform;contain:layout paint}
+.gwrap{position:absolute;left:0;top:0;width:1712px;height:1130px;transform-origin:0 0;will-change:transform}
 .gvid{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gst{position:absolute;left:0;top:0;width:100%;height:auto;display:block;pointer-events:none}
 .gstage{background:#E2CEC4}
@@ -553,7 +553,7 @@ html.uishot,html.uishot body,html.uishot .gstage{background:#ECE8E6!important}
 <main id="top">
 <section class="ghero" id="ghero">
   <div class="gstage" id="gstage">
-    <div class="gwrap" id="gwrap"><canvas id="gvid" class="gvid" aria-hidden="true"></canvas><img class="gst" id="stA" src="desk-ui.webp" alt="" fetchpriority="high"><img class="gst" id="stB" src="desk-center.webp" alt="" loading="eager" style="opacity:0">
+    <div class="gwrap" id="gwrap"><video id="gvid" class="gvid" muted playsinline preload="auto" disablepictureinpicture poster="desk-ui.webp"></video><img class="gst" id="stA" src="desk-ui.webp" alt="" fetchpriority="high"><img class="gst" id="stB" src="desk-center.webp" alt="" loading="eager" style="opacity:0">
     <div class="gblank" id="gblank"></div><div class="gtab" id="tab"><div class="tab-in" id="tabIn">
         <div class="ts on" data-s="home">
           <div class="h-top"><span class="h-logo"><svg><use href="#logo"/></svg></span><span class="h-bar"><span class="h-avs"><i style="background:#D34A24">AR</i><i style="background:#3D7F72">RK</i><i style="background:#992700">FS</i></span><b>Invite</b></span></div>
@@ -722,22 +722,12 @@ function ask(i,q){const a=ANS[i]||[`I searched your projects for “${q}”.`,[[
 document.getElementById('hAsk').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('hAskIn').value.trim();const low=v.toLowerCase();ask(/approv/.test(low)?0:/due|pay|money/.test(low)?1:/issue|site/.test(low)?2:/remind|draft/.test(low)?3:-1,v||'What needs my attention today?');});
 
 
-/* image sequence on canvas: every frame is pre-decoded, so drawing one is cheap on any machine */
-let dur=5.04,ready=true;
-const cv=document.getElementById('gvid'),cx2=cv.getContext('2d',{alpha:false});
-const small=innerWidth<900||(navigator.hardwareConcurrency||8)<=4,DIR=small?'seq/m/':'seq/d/',NF=121;
-cv.width=small?1024:1712;cv.height=Math.round(cv.width*1130/1712);
-const IM=new Array(NF),OK=new Array(NF).fill(false);
-function get(i){if(IM[i])return;const im=new Image();im.decoding='async';im.src=DIR+String(i).padStart(3,'0')+'.webp';IM[i]=im;im.decode().then(()=>{OK[i]=true;if(Math.abs(i-want)<=4)paint(true);}).catch(()=>{});}
-/* coarse pass first (every 4th frame) so scrubbing works at once, then fill the gaps */
-for(let i=0;i<NF;i+=4)get(i);get(NF-1);setTimeout(()=>{for(let i=0;i<NF;i++)get(i);},300);
-let want=0,shownF=-1;
-/* Safari re-decodes <img> on every draw: keep the frames around the playhead as decoded bitmaps */
-const BM=new Map();
-function warm(c){if(!window.createImageBitmap)return;for(let d=-3;d<=3;d++){const i=c+d;if(i<0||i>=NF||BM.has(i)||!OK[i])continue;BM.set(i,null);createImageBitmap(IM[i]).then(b=>{if(BM.has(i))BM.set(i,b);else b.close&&b.close();}).catch(()=>BM.delete(i));}
-  for(const [k,b] of BM){if(Math.abs(k-c)>5){b&&b.close&&b.close();BM.delete(k);}}}
-function paint(force){let i=want;if(!OK[i]){let d=1;while(d<NF){if(OK[i-d]){i=i-d;break;}if(OK[i+d]){i=i+d;break;}d++;}if(d>=NF)return;}if(i===shownF&&!force)return;shownF=i;cx2.drawImage(BM.get(i)||IM[i],0,0,cv.width,cv.height);warm(i);if(typeof track==='function')track(shownF/FPS);}
-const blank=document.getElementById('gblank');let wasOn=false,lastP=-1,lastFr=-1,pend=false,running=false;
+/* every frame is a keyframe, so seeking anywhere is instant once that part has streamed in */
+let dur=5.04,ready=false;
+vid.preload='auto';vid.src='hero-scrub.mp4';   /* streams at once: index is at the front of the file, server answers range requests */
+const onMeta=()=>{dur=vid.duration||dur;ready=true;};if(vid.readyState>=1)onMeta();else vid.addEventListener('loadedmetadata',onMeta,{once:true});
+vid.load();
+const blank=document.getElementById('gblank');let wasOn=false,lastP=-1,lastFr=-1;
 const QD=[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[[476.86,379.85],[1239.63,378.32],[1247.16,872.72],[473.85,874.25]]],FPS=24,SHOW_FROM=120;
 const adj=m=>[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]];
 const mm=(a,b)=>{const c=[];for(let i=0;i<3;i++)for(let k=0;k<3;k++){let s=0;for(let n=0;n<3;n++)s+=a[3*i+n]*b[3*n+k];c[3*i+k]=s;}return c;};
@@ -748,6 +738,7 @@ const QM=QD.map(q=>{if(!q)return null;const t=mm(basis(q),SRC).map((x,_,a)=>x/a[
 let lastIdx=-1;
 function track(t){const i=Math.max(0,Math.min(QD.length-1,Math.round(t*FPS)));if(i===lastIdx)return;lastIdx=i;
   if(QM[i]&&i>=SHOW_FROM){tab.style.transform=QM[i];const o='1';if(tab.style.opacity!==o)tab.style.opacity=o;}else if(tab.style.opacity!=='0')tab.style.opacity='0';}
+if(vid.requestVideoFrameCallback){const cb=(n,meta)=>{track(meta.mediaTime);vid.requestVideoFrameCallback(cb);};vid.requestVideoFrameCallback(cb);}
 let W=0,H=0,top0=0,span=1,cur=0,target=0,last={};
 function size(){W=innerWidth;H=innerHeight;top0=hero.offsetTop;span=Math.max(1,hero.offsetHeight-H);last={};}
 function place(k){
@@ -767,19 +758,16 @@ function frame(){
   cur+=(target-cur)*0.1; if(Math.abs(target-cur)<0.0005)cur=target;   /* ~0.7s catch-up, like a GSAP scrub */
   const k=1-Math.pow(1-cur,2.2),pl=place(k);
   if(pl.s!==last.s||pl.x!==last.x||pl.y!==last.y){wrap.style.transform=`translate3d(${pl.x}px,${pl.y}px,0) scale(${pl.s})`;last=pl;}
-  {const fr=Math.round(cur*(NF-1));if(fr!==lastFr){lastFr=fr;want=fr;paint();}}
+  if(ready){const t=Math.min(dur-0.001,cur*dur),fr=Math.round(t*FPS);if(fr!==lastFr&&!vid.seeking){lastFr=fr;vid.currentTime=(fr+0.5)/FPS>dur?dur-0.001:(fr+0.5)/FPS-0.5/FPS+0.001;}}
   /* full-resolution stills only while the camera is at rest at either end */
-  const atStart=cur<0.002&&shownF<=0,atEnd=cur>0.997;
+  const atStart=cur<0.002&&(!ready||vid.currentTime<0.03),atEnd=cur>0.997;
   const sa=atStart?'1':'0',sb='0';if(stA.style.opacity!==sa)stA.style.opacity=sa;if(stB.style.opacity!==sb)stB.style.opacity=sb;
   const on=cur>0.997;if(on!==wasOn){wasOn=on;tab.classList.toggle('armed',on);if(!on&&shown!=='home')show('home');}
-  track(shownF/FPS);
+  if(!vid.requestVideoFrameCallback||!ready)track(ready?vid.currentTime:cur*dur);
   if(p!==lastP){lastP=p;copy.style.opacity=1-clamp(p/0.1,0,1);copy.style.transform=`translate3d(0,${-70*clamp(p/0.2,0,1)}px,0)`;copy.style.pointerEvents=p>0.05?'none':'';}
-  if(Math.abs(target-cur)<0.0005){running=false;return;}
   requestAnimationFrame(frame);
 }
-function wake(){if(!running){running=true;requestAnimationFrame(frame);}}
-addEventListener('scroll',wake,{passive:true});
-addEventListener('resize',()=>{size();wake();});size();wake();
+addEventListener('resize',size);size();requestAnimationFrame(frame);
 })();
 
 </script>
