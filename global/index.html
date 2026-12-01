@@ -5,7 +5,7 @@
 <base href="/global/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>zygn · Design the space</title>
-<link rel="preload" href="desk-ui.webp" as="image" fetchpriority="high"><link rel="preload" href="hero-scrub.mp4" as="video" type="video/mp4">
+<link rel="preload" href="desk-ui.webp" as="image" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
 <style>
@@ -478,7 +478,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);letter-spacin
 
 
 .ghero{height:340vh}
-.gwrap{position:absolute;left:0;top:0;width:1712px;height:1130px;transform-origin:0 0;will-change:transform}
+.gwrap{position:absolute;left:0;top:0;width:1712px;height:1130px;transform-origin:0 0;will-change:transform;contain:layout paint}
 .gvid{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gst{position:absolute;left:0;top:0;width:100%;height:auto;display:block;pointer-events:none}
 .gstage{background:#E2CEC4}
@@ -724,10 +724,10 @@ document.getElementById('hAsk').addEventListener('submit',e=>{e.preventDefault()
 
 /* every frame is a keyframe, so seeking anywhere is instant once that part has streamed in */
 let dur=5.04,ready=false;
-vid.preload='auto';vid.src='hero-scrub.mp4';   /* streams at once: index is at the front of the file, server answers range requests */
+vid.preload='auto';vid.src=(innerWidth<900||(navigator.hardwareConcurrency||8)<=4)?'hero-scrub-m.mp4':'hero-scrub.mp4';   /* streams at once: index is at the front of the file, server answers range requests */
 const onMeta=()=>{dur=vid.duration||dur;ready=true;};if(vid.readyState>=1)onMeta();else vid.addEventListener('loadedmetadata',onMeta,{once:true});
 vid.load();
-const blank=document.getElementById('gblank');let wasOn=false,lastP=-1,lastFr=-1;
+const blank=document.getElementById('gblank');let wasOn=false,lastP=-1,lastFr=-1,pend=false,running=false;
 const QD=[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[[476.86,379.85],[1239.63,378.32],[1247.16,872.72],[473.85,874.25]]],FPS=24,SHOW_FROM=120;
 const adj=m=>[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]];
 const mm=(a,b)=>{const c=[];for(let i=0;i<3;i++)for(let k=0;k<3;k++){let s=0;for(let n=0;n<3;n++)s+=a[3*i+n]*b[3*n+k];c[3*i+k]=s;}return c;};
@@ -753,6 +753,7 @@ function place(k){
   return{s,x,y};
 }
 function frame(){
+  if(!ready&&vid.readyState>=1){dur=vid.duration||dur;ready=true;}
   const p=reduce?1:clamp((scrollY-top0)/span,0,1);
   target=clamp(p/PLAY,0,1);
   cur+=(target-cur)*0.1; if(Math.abs(target-cur)<0.0005)cur=target;   /* ~0.7s catch-up, like a GSAP scrub */
@@ -765,9 +766,12 @@ function frame(){
   const on=cur>0.997;if(on!==wasOn){wasOn=on;tab.classList.toggle('armed',on);if(!on&&shown!=='home')show('home');}
   if(!vid.requestVideoFrameCallback||!ready)track(ready?vid.currentTime:cur*dur);
   if(p!==lastP){lastP=p;copy.style.opacity=1-clamp(p/0.1,0,1);copy.style.transform=`translate3d(0,${-70*clamp(p/0.2,0,1)}px,0)`;copy.style.pointerEvents=p>0.05?'none':'';}
+  if(Math.abs(target-cur)<0.0005&&!vid.seeking&&(!ready||lastFr===Math.round(Math.min(dur-0.001,cur*dur)*FPS))){running=false;return;}
   requestAnimationFrame(frame);
 }
-addEventListener('resize',size);size();requestAnimationFrame(frame);
+function wake(){if(!running){running=true;requestAnimationFrame(frame);}}
+addEventListener('scroll',wake,{passive:true});
+addEventListener('resize',()=>{size();wake();});size();wake();vid.addEventListener('loadedmetadata',wake);vid.addEventListener('seeked',wake);
 })();
 
 </script>
